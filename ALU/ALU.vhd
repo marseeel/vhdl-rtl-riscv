@@ -66,4 +66,5 @@ process(a, b, op)
   
   result <= internal_result;
  
+
 end architecture rtl;

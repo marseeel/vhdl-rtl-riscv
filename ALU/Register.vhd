@@ -7,13 +7,13 @@ entity RegisterFile is
   port (
     clk      : in  bit;
     rst      : in  bit;
-    we       : in  bit;                   
-    rd1_addr : in  RegAddrType;            
-    rd2_addr : in  RegAddrType;            
-    wr_addr  : in  RegAddrType;            
-    wr_data  : in  RegDataType;            
-    rd1_data : out RegDataType;            
-    rd2_data : out RegDataType             
+    we       : in  bit;
+    rd1_addr : in  RegAddrType;
+    rd2_addr : in  RegAddrType;
+    wr_addr  : in  RegAddrType;
+    wr_data  : in  RegDataType;
+    rd1_data : out RegDataType;
+    rd2_data : out RegDataType 
   );
 end entity RegisterFile;
 
