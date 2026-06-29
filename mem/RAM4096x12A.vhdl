@@ -4,9 +4,9 @@ use IEEE.numeric_bit.all;
 entity RAM4096x12A is
   port(
     w_en      : in bit;
-    addr      : in bit_vector(11 downto 0);
-    data_in   : in bit_vector(11 downto 0);
-    data_out  : out bit_vector(11 downto 0)
+    addr      : in AddrType;
+    data_in   : in MemType;
+    data_out  : out MemType
   );
 end RAM4096x12A;
 
@@ -14,10 +14,7 @@ end RAM4096x12A;
 architecture Arch_Int of RAM4096x12A is
   begin
     process( w_en , addr , data_in )
-    type mem_type is array
-      (integer range 4095 downto 0) of
-      integer range 4095 downto 0 ;
-    variable Mem         : mem_type;
+    variable Mem         : MemType;
     variable Addr_Int    : natural;
     variable Data_In_Int : natural;
     begin
