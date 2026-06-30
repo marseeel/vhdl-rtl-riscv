@@ -13,9 +13,14 @@ entity ALU is
 end entity ALU;
 
 architecture rtl of ALU is
-    signal carry_in: bit;
-    signal adder_out: RegDataType;
+    signal carry_in   : bit;
+    signal adder_out  : RegDataType;
     signal c_out, n_out, o_out : bit;
+  
+    signal and_out    : RegDataType;
+    signal xor_out    : RegDataType;
+    signal or_out     : RegDataType;
+    
 
 begin
     carry_in <= func(0);
@@ -29,6 +34,15 @@ begin
           c_out  => c_out,
           n_out  => n_out,
           o_out  => o_out
+        );
+
+    logic_inst: entity WORK.Logic
+        port map (
+          a         => a,
+          b         => b,
+          logic_and => and_out,
+          logic_xor => xor_out,
+          logic_or  => or_out
         );
 
     process(func, adder_out, a, b)
