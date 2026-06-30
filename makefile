@@ -1,8 +1,8 @@
 ALU_DIR  = ALU-FILES
 COMP_DIR = COMPONENTS-FILES
 
-PACKAGES   = cpu_defs_pack.vhd rtl_components_pack.vhd
-COMPONENTS = $(COMP_DIR)/and2.vhd $(COMP_DIR)/or2.vhd $(COMP_DIR)/xor2.vhd $(COMP_DIR)/not1.vhd
+PACKAGES   = cpu_defs_pack.vhd cpu_defs_pack_body.vhd rtl_components_pack.vhd
+COMPONENTS = $(COMP_DIR)/and2.vhd $(COMP_DIR)/or2.vhd $(COMP_DIR)/xor2.vhd $(COMP_DIR)/not1.vhd $(COMP_DIR)/or32.vhd
 ALU_FILES  = $(ALU_DIR)/Adder.vhd $(ALU_DIR)/Logic.vhd $(ALU_DIR)/CMP.vhd ALU.vhd
 TOP_FILES  = Controller.vhd
 TB_FILES   = alu_tb.vhd
@@ -19,7 +19,6 @@ sim: $(VHDL_FILES)
 
 synth: $(SYNTH_FILES)
 	ghdl -a $(SYNTH_FILES)
-	yosys -m ghdl -p "ghdl Controller; prep -top Controller; flatten; write_json netlist.json; write_verilog netlist.v"
-
+	yosys -m ghdl -p "ghdl Controller; synth_xilinx -top Controller; flatten; write_verilog netlist.v"
 clean:
 	rm -f *.o *.cf wave.vcd netlist.json netlist.v netlist.svg

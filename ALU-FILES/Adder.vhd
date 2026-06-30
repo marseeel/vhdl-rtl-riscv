@@ -3,11 +3,11 @@ use WORK.cpu_defs_pack.all;
 
 entity Adder is
 	port (
-		a                   : in  RegDataType;
-		b                   : in  RegDataType;
-		c_in                : in  bit;
-		d_out               : out RegDataType;
-		c_out, n_out, o_out : out bit
+		a                          : in  RegDataType;
+		b                          : in  RegDataType;
+		c_in                       : in  bit;
+		d_out                      : out RegDataType;
+		c_out, n_out, o_out, z_out : out bit
 	);
 
 end entity Adder;
@@ -17,6 +17,7 @@ architecture rtl of Adder is
 use WORK.rtl_components.all;
 signal a_and_b, a_xor_b, abc, c, b_sub: RegDataType;
 signal d_out_temp : RegDataType;
+signal any_bit_one : bit;
 
 begin
 g1: for i in 0 to RegDataSize - 1 generate
@@ -47,5 +48,9 @@ g1: for i in 0 to RegDataSize - 1 generate
 	d_out <= d_out_temp;
 
 	x4: xor2 port map (c(RegDataSize - 1), c(RegDataSize - 2), o_out);
+
+	o2: or32 port map (d_in => d_out_temp, d_out => any_bit_one);
+
+	zero_inv: not1 port map (a => any_bit_one, y => z_out);
 
 end architecture rtl;

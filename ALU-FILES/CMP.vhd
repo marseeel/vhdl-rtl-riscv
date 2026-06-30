@@ -3,55 +3,44 @@ use WORK.cpu_defs_pack.all;
 
 entity CMP is
 	port (
-		a       : in  RegDataType;
-		b       : in  RegDataType;
+		z_in    : in  bit; -- flags from Adder
+		n_in    : in  bit;
+		o_in    : in  bit;
+		c_in    : in  bit;
 		cmp_eq  : out RegDataType;
-		cmp_neq : out RegDataType
+		cmp_neq : out RegDataType;
+		cmp_lt  : out RegDataType;
+		cmp_ltu : out RegDataType
 	);
 end entity CMP;
 
 architecture rtl of CMP is
 	use WORK.rtl_components.all;
-	signal diff_bits : RegDataType;
+	signal eq, neq, lt, ltu : bit;
 	
-	-- Signals for binary OR tree to reduce 32 bits to 1 bit
-	signal lvl1 : bit_vector(15 downto 0);
-	signal lvl2 : bit_vector(7 downto 0);
-	signal lvl3 : bit_vector(3 downto 0);
-	signal lvl4 : bit_vector(1 downto 0);
-	signal any_diff  : bit;
-	signal equal_bit : bit;
+	-- Helper function to convert a single flag bit to 32-bit RegDataType
+	function make_result(flag : bit) return RegDataType is
+		variable res : RegDataType := (others => '0');
+	begin
+		res(0) := flag;
+		return res;
+	end function;
 begin
-	-- Bitwise XOR to find where bits differ
-	g_xor: for i in 0 to RegDataSize - 1 generate
-		xor_bit: xor2 port map(a => a(i), b => b(i), y => diff_bits(i));
-	end generate;
+	-- Equal = Zero flag (a - b = 0)
+	eq <= z_in;
 
-	-- Binary OR Tree to combine the 32 diff_bits into a single bit
-	g_lvl1: for i in 0 to 15 generate
-		or_inst: or2 port map (diff_bits(2*i), diff_bits(2*i+1), lvl1(i));
-	end generate;
+	-- Not Equal = not Zero flag (a - b != 0)
+	neq_gate: not1 port map (a => z_in, y => neq);
 
-	g_lvl2: for i in 0 to 7 generate
-		or_inst: or2 port map (lvl1(2*i), lvl1(2*i+1), lvl2(i));
-	end generate;
+	-- Signed Less Than = Negative XOR Overflow (n xor o)
+	lt_gate: xor2 port map (a => n_in, b => o_in, y => lt);
 
-	g_lvl3: for i in 0 to 3 generate
-		or_inst: or2 port map (lvl2(2*i), lvl2(2*i+1), lvl3(i));
-	end generate;
+	-- Unsigned Less Than = inverted Carry flag (borrow in subtraction)
+	ltu_gate: not1 port map (a => c_in, y => ltu);
 
-	g_lvl4: for i in 0 to 1 generate
-		or_inst: or2 port map (lvl3(2*i), lvl3(2*i+1), lvl4(i));
-	end generate;
-
-	or_final: or2 port map (lvl4(0), lvl4(1), any_diff);
-
-	cmp_neq(0) <= any_diff;
-	cmp_neq(RegDataSize - 1 downto 1) <= (others => '0');
-
-	-- EQ is 'not any_diff'
-	eq_inv: not1 port map (any_diff, equal_bit);
-	cmp_eq(0) <= equal_bit;
-	cmp_eq(RegDataSize - 1 downto 1) <= (others => '0');
+	cmp_eq  <= make_result(eq);
+	cmp_neq <= make_result(neq);
+	cmp_lt  <= make_result(lt);
+	cmp_ltu <= make_result(ltu);
 
 end architecture rtl;
