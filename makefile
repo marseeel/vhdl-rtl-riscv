@@ -2,8 +2,8 @@ ALU_DIR  = ALU-FILES
 COMP_DIR = COMPONENTS-FILES
 
 PACKAGES   = cpu_defs_pack.vhd rtl_components_pack.vhd
-COMPONENTS = $(COMP_DIR)/and2.vhd $(COMP_DIR)/or2.vhd $(COMP_DIR)/xor2.vhd
-ALU_FILES  = $(ALU_DIR)/Adder.vhd ALU.vhd
+COMPONENTS = $(COMP_DIR)/and2.vhd $(COMP_DIR)/or2.vhd $(COMP_DIR)/xor2.vhd $(COMP_DIR)/not1.vhd
+ALU_FILES  = $(ALU_DIR)/Adder.vhd $(ALU_DIR)/Logic.vhd $(ALU_DIR)/CMP.vhd ALU.vhd
 TOP_FILES  = Controller.vhd
 TB_FILES   = alu_tb.vhd
 
