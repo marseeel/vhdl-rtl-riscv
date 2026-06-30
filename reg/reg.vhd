@@ -1,3 +1,5 @@
+use WORK.cpu_defs_pack.all;
+
 entity reg is
 	port(
 		d_in    : in RegDataType;

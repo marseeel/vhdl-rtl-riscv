@@ -2,11 +2,14 @@ architecture rtl of d_flipflop is
 begin
 	process(clk)
 	begin
-		if clk = '1' and clk`event then
+		wait until clk = '1';
+		if clk = '1' then
 			if rst = '0' then
 				q <= '0';
 			else
-				q <= d;
+				if enable = '1' then
+					q <= d;
+				end if;
 			end if;
 		end if;
 	end process;
