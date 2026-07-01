@@ -1,7 +1,9 @@
+use WORK.cpu_defs_pack.all;
+
 entity reg_file is
 	port(
 		rd1_data : out RegDataType;
-		rd1_addr : in  RedAddrType;
+		rd1_addr : in  RegAddrType;
 		wr       : in  bit;
 		wr_data  : in  RegDataType;
 		wr_addr  : in  RegAddrType;

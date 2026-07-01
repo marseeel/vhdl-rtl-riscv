@@ -11,5 +11,6 @@ begin
 			clk <= '0';
 			wait for ClockSpeed;
 		end loop;
+		wait;
 	end process;
 end rtl;			
