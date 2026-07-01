@@ -5,14 +5,13 @@ architecture rtl of reg_file is
 	signal reg_arr_data: RegType;
 	signal wr_dmux_out:  RegDataType;
 	
---	signal r0_data_in:  RegDataType;
 begin
---	rd1_dmux: entity WORK.dmux_1x32(rtl) port map(rd1_addr, '1', '1', rd1_dmux_out);
---	rd2_dmux: entity WORK.dmux_1x32(rtl) port map(rd2_addr, '1', '1', rd2_dmux_out);
 	wr_dmux:  entity WORK.dmux_1x32(rtl) port map(wr_addr, '1', wr, wr_dmux_out);
+
 	reg1: for i in 0 to 31 generate
 		reg2: entity WORK.reg(rtl) port map(wr_data, clk, '0', wr_dmux_out(i), reg_arr_data(i));
 	end generate;
+
 	process(clk)
 	begin
 		if clk = '1' and clk'event then

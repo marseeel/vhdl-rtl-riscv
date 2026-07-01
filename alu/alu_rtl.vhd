@@ -1,6 +1,7 @@
 library IEEE;
 use IEEE.numeric_bit.all;
 use WORK.cpu_defs_pack.all;
+use WORK.alu_defs_pack.all;
 
 architecture rtl of alu is
     signal carry_in   : bit;
@@ -18,11 +19,11 @@ architecture rtl of alu is
 begin
 
       with func select
-          carry_in <= '1' when "0001",
-                '1' when "1000",
-                '1' when "1001",
-                '1' when "1010",
-                '1' when "1011",
+          carry_in <= '1' when FuncSub,
+                '1' when FuncCmpEq,
+                '1' when FuncCmpNeq,
+                '1' when FuncCmpLt,
+                '1' when FuncCmpLtu,
                 '0' when others; 
 
     adder_inst: entity WORK.alu_adder
@@ -61,15 +62,15 @@ begin
     process(func, adder_out, and_out, or_out, xor_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, a)
         begin
             case func is
-                when "0000" => result <= adder_out;     -- ADD
-                when "0001" => result <= adder_out;     -- SUB
-                when "0010" => result <= and_out;       -- AND
-                when "0011" => result <= or_out;        -- OR
-                when "0100" => result <= xor_out;       -- XOR
-                when "1000" => result <= cmp_eq_out;    -- EQ
-                when "1001" => result <= cmp_neq_out;   -- NEQ
-                when "1010" => result <= cmp_lt_out;    -- LT
-                when "1011" => result <= cmp_ltu_out;   -- LTU
+                when FuncAdd	 	=> result <= adder_out;     -- ADD
+                when FuncSub	 	=> result <= adder_out;     -- SUB
+                when FuncAnd	 	=> result <= and_out;       -- AND
+                when FuncOr 	 	=> result <= or_out;        -- OR
+                when FuncXor	 	=> result <= xor_out;       -- XOR
+                when FuncCmpEq  => result <= cmp_eq_out;    -- EQ
+                when FuncCmpNeq => result <= cmp_neq_out;   -- NEQ
+                when FuncCmpLt  => result <= cmp_lt_out;    -- LT
+                when FuncCmpLtu => result <= cmp_ltu_out;   -- LTU
                 when others => result <= a;
         end case;
       end process;
