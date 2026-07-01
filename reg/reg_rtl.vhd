@@ -4,7 +4,14 @@ architecture rtl of reg is
 	use WORK.cpu_defs_pack.all;	
 	
 begin
-	f1: for i in 0 to RegDataSize-1 generate
-		df1: entity WORK.reg_ff(rtl) port map(d_in(i), clk, rst, enable, q_out(i));
-	end generate;
+	process (rst, clk)
+	begin
+		if rst = '0' then
+			q_out <= "0000_0000_0000_0000_0000_0000_0000_0000";
+		elsif clk = '1' and clk'event then
+			if enable = '1' then
+				q_out <= d_in;
+			end if;
+		end if;
+	end process;
 end rtl;
