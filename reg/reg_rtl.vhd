@@ -7,7 +7,7 @@ begin
 	process (rst, clk)
 	begin
 		if rst = '0' then
-			q_out <= "0000_0000_0000_0000_0000_0000_0000_0000";
+			q_out <= Null32BitVector;
 		elsif clk = '1' and clk'event then
 			if enable = '1' then
 				q_out <= d_in;

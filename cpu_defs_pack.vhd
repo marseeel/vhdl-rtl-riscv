@@ -20,6 +20,7 @@ package cpu_defs_pack is
     constant ImmediateBSize     : integer := 13;
     constant UpperImmediateSize : integer := 20;
     constant ImmediateUJSize    : integer := 21;
+		constant Null32BitVector    : RegDataType := (others=>'0');
 
     subtype UpperImmediateType is bit_vector (UpperImmediateSize-1 downto 0);
     subtype ImmediateUJType is bit_vector (ImmediateUJSize-1 downto 0);
