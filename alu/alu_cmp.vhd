@@ -10,6 +10,8 @@ entity alu_cmp is
 		cmp_eq  : out RegDataType;
 		cmp_neq : out RegDataType;
 		cmp_lt  : out RegDataType;
-		cmp_ltu : out RegDataType
+		cmp_ltu : out RegDataType;
+		cmp_ge  : out RegDataType;
+		cmp_geu : out RegDataType
 	);
 end entity alu_cmp;

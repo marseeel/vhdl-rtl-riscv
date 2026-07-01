@@ -16,15 +16,19 @@ architecture rtl of alu is
     signal cmp_neq_out : RegDataType;
     signal cmp_lt_out  : RegDataType;
     signal cmp_ltu_out : RegDataType;
+    signal cmp_ge_out  : RegDataType;
+    signal cmp_geu_out : RegDataType;
 begin
 
       with func select
           carry_in <= '1' when FuncSub,
-                '1' when FuncCmpEq,
-                '1' when FuncCmpNeq,
-                '1' when FuncCmpLt,
-                '1' when FuncCmpLtu,
-                '0' when others; 
+                 '1' when FuncCmpEq,
+                 '1' when FuncCmpNeq,
+                 '1' when FuncCmpLt,
+                 '1' when FuncCmpLtu,
+                 '1' when FuncCmpGe,
+                 '1' when FuncCmpGeu,
+                 '0' when others; 
 
     adder_inst: entity WORK.alu_adder
         port map (
@@ -56,10 +60,12 @@ begin
           cmp_eq  => cmp_eq_out,
           cmp_neq => cmp_neq_out,
           cmp_lt  => cmp_lt_out,
-          cmp_ltu => cmp_ltu_out
+          cmp_ltu => cmp_ltu_out,
+          cmp_ge  => cmp_ge_out,
+          cmp_geu => cmp_geu_out
         );
 
-    process(func, adder_out, and_out, or_out, xor_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, a)
+    process(func, adder_out, and_out, or_out, xor_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, cmp_ge_out, cmp_geu_out, a)
         begin
             case func is
                 when FuncAdd	 	=> result <= adder_out;     -- ADD
@@ -71,6 +77,8 @@ begin
                 when FuncCmpNeq => result <= cmp_neq_out;   -- NEQ
                 when FuncCmpLt  => result <= cmp_lt_out;    -- LT
                 when FuncCmpLtu => result <= cmp_ltu_out;   -- LTU
+                when FuncCmpGe  => result <= cmp_ge_out;    -- GE
+                when FuncCmpGeu => result <= cmp_geu_out;   -- GEU
                 when others => result <= a;
         end case;
       end process;

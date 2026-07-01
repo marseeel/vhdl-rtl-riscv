@@ -3,11 +3,12 @@ use WORK.cpu_defs_pack.all;
 
 architecture rtl of alu_cmp is
 	use WORK.rtl_components.all;
-	signal eq, neq, lt, ltu : bit;
+	signal eq, neq, lt, ltu, ge, geu : bit;
 	
 	-- Helper function to convert a single flag bit to 32-bit RegDataType
 	function make_result(flag : bit) return RegDataType is
 		variable res : RegDataType := (others => '0');
+		
 	begin
 		res(0) := flag;
 		return res;
@@ -26,9 +27,17 @@ begin
 	-- Unsigned Less Than = inverted Carry flag (borrow in subtraction)
 	ltu_gate: not1 port map (a => c_in, y => ltu);
 
+	-- Signed Greater or Equal = not (Signed Less Than)
+	ge_gate: not1 port map (a => lt, y => ge);
+
+	-- Unsigned Greater or Equal = Carry flag
+	geu <= c_in;
+
 	cmp_eq  <= make_result(eq);
 	cmp_neq <= make_result(neq);
 	cmp_lt  <= make_result(lt);
 	cmp_ltu <= make_result(ltu);
+	cmp_ge  <= make_result(ge);
+	cmp_geu <= make_result(geu);
 
 end architecture rtl;
