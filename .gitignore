@@ -1,0 +1,5 @@
+*.save
+.*.swp
+*.cf
+*.vcd
+work
