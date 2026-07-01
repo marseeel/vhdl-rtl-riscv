@@ -1,5 +1,9 @@
-*.save
-.*.swp
+.DS_Store
+alu_tb
+*.o
 *.cf
 *.vcd
 work
+*.save
+.*.swp
+out
