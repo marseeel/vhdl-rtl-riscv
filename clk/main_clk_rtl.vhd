@@ -1,4 +1,4 @@
-architecture rtl of main_clk is
+architecture func of main_clk is
 
 use WORK.main_clk_defs_pack.all;
 
@@ -13,4 +13,4 @@ begin
 		end loop;
 		wait;
 	end process;
-end rtl;			
+end func;

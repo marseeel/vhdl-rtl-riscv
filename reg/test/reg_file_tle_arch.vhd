@@ -13,7 +13,7 @@ architecture tle of reg_file_test_tle is
 
 begin
 
-	clock: entity WORK.main_clk(rtl) port map(
+	clock: entity WORK.main_clk(func) port map(
 		clk => m_clk );
 
 	uut: entity WORK.reg_file(rtl) port map(
