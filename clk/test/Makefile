@@ -8,8 +8,8 @@ EUT        = main_clk
 
 SOURCE_DIR = ../
 SOURCES    := $(wildcard $(SOURCE_DIR)/*.vhd)
-ROOT_DIR   = ../../
-DEPENDS    := $(wildcard $(ROOT_DIR)/*.vhd)
+DEFS_DIR   = ../../defs
+DEPENDS    := $(wildcard $(DEFS_DIR)/*.vhd)
 
 clean:
 	rm -rf $(WORK_DIR)

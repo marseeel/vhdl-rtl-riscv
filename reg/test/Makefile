@@ -8,8 +8,8 @@ EUT        = reg_file_test_tle
 
 SOURCE_DIR  = ../
 SOURCES     := $(wildcard $(SOURCE_DIR)/*.vhd)
-ROOT_DIR     = ../../
-ROOT        := $(wildcard $(ROOT_DIR)/*.vhd)
+DEFS_DIR     = ../../defs
+ROOT        := $(wildcard $(DEFS_DIR)/*.vhd)
 CLOCK_DIR   := ../../clk
 CLOCK       := $(wildcard $(CLOCK_DIR)/*.vhd)
 
