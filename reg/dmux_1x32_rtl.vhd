@@ -1,12 +1,12 @@
 architecture rtl of dmux_1x32 is
 
-use WORK.cpu_defs_pack.all;
+	use WORK.cpu_defs_pack.all;
 
 begin
 	process(select_output, enable)
 	begin
 		if enable = '0' then
-			data_out <= "00000000000000000000000000000000";
+			data_out <= Null32BitVector;
 		else
 			case select_output is
 				when "00000" => data_out <= "00000000000000000000000000000001";

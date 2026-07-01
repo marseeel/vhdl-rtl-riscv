@@ -1,4 +1,4 @@
-architecture tle of reg_file_tle is
+architecture tle of reg_file_test_tle is
 
 	use WORK.cpu_defs_pack.all;
 

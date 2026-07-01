@@ -4,7 +4,7 @@ GTKWAVE    = gtkwave
 WORK_DIR   = work
 OUTPUT_DIR = out
 WAVEFORM   = $(OUTPUT_DIR)/out.vcd
-EUT        = reg_file_tle
+EUT        = reg_file_test_tle
 
 SOURCE_DIR  = ../
 SOURCES     := $(wildcard $(SOURCE_DIR)/*.vhd)
