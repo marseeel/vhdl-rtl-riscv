@@ -2,24 +2,13 @@ library IEEE;
 use IEEE.numeric_bit.all;
 use WORK.cpu_defs_pack.all;
 
-entity Controller is
-  port (
-    clk     : in  bit;
-    reset   : in  bit;
-    in_A    : in  RegDataType;
-    in_B    : in  RegDataType;
-    in_op   : in  bit_vector(3 downto 0);
-    out_res : out RegDataType
-  );
-end entity Controller;
-
-architecture rtl of Controller is
+architecture rtl of alu_controller is
   signal reg_a, reg_b : RegDataType;
   signal reg_op       : bit_vector(3 downto 0);
   signal alu_result   : RegDataType;
 
 begin
-  alu_inst: entity WORK.ALU
+  alu_inst: entity WORK.alu
     port map (
       a      => reg_a,
       b      => reg_b,

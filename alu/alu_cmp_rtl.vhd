@@ -1,20 +1,7 @@
 library IEEE;
 use WORK.cpu_defs_pack.all;
 
-entity CMP is
-	port (
-		z_in    : in  bit; -- flags from Adder
-		n_in    : in  bit;
-		o_in    : in  bit;
-		c_in    : in  bit;
-		cmp_eq  : out RegDataType;
-		cmp_neq : out RegDataType;
-		cmp_lt  : out RegDataType;
-		cmp_ltu : out RegDataType
-	);
-end entity CMP;
-
-architecture rtl of CMP is
+architecture rtl of alu_cmp is
 	use WORK.rtl_components.all;
 	signal eq, neq, lt, ltu : bit;
 	
@@ -25,6 +12,7 @@ architecture rtl of CMP is
 		res(0) := flag;
 		return res;
 	end function;
+
 begin
 	-- Equal = Zero flag (a - b = 0)
 	eq <= z_in;

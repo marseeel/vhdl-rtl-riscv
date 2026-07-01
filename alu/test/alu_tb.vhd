@@ -12,7 +12,7 @@ architecture sim of alu_tb is
   signal result_tb : RegDataType;
 
 begin
-  dut: entity WORK.ALU
+  dut: entity WORK.alu
     port map (
       a      => a_tb,
       b      => b_tb,

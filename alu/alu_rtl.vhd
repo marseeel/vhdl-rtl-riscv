@@ -2,17 +2,7 @@ library IEEE;
 use IEEE.numeric_bit.all;
 use WORK.cpu_defs_pack.all;
 
-entity ALU is
-  port (
-    a       : in  RegDataType;             
-    b       : in  RegDataType;             
-    func    : in  bit_vector(3 downto 0); 
-    result  : out RegDataType 
-  );
-  
-end entity ALU;
-
-architecture rtl of ALU is
+architecture rtl of alu is
     signal carry_in   : bit;
     signal adder_out  : RegDataType;
     signal c_out, n_out, o_out, z_out : bit;
@@ -35,7 +25,7 @@ begin
                 '1' when "1011",
                 '0' when others; 
 
-    adder_inst: entity WORK.Adder
+    adder_inst: entity WORK.alu_adder
         port map (
           a      => a,
           b      => b,
@@ -47,7 +37,7 @@ begin
           z_out  => z_out
         );
 
-    logic_inst: entity WORK.Logic
+    logic_inst: entity WORK.alu_logic
         port map (
           a         => a,
           b         => b,
@@ -56,7 +46,7 @@ begin
           logic_or  => or_out
         );
 
-    cmp_inst: entity WORK.CMP
+    cmp_inst: entity WORK.alu_cmp
         port map (
           z_in    => z_out,
           n_in    => n_out,

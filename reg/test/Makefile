@@ -13,17 +13,18 @@ ROOT        := $(wildcard $(DEFS_DIR)/*.vhd)
 CLOCK_DIR   := ../../clk
 CLOCK       := $(wildcard $(CLOCK_DIR)/*.vhd)
 
+TESTBENCH   := $(wildcard *.vhd)
 
-TESTBENCH  := $(wildcard *.vhd)
+VHDL_FILES  = $(ROOT) $(CLOCK) $(TESTBENCH)
 
 clean:
 	rm -rf $(WORK_DIR)
 	rm -rf $(OUTPUT_DIR)
 
-test: $(SOURCES) $(ROOT) $(CLOCK) $(TESTBENCH)
+test: $(SOURCES) $(VHDL_FILES)
 	mkdir -p $(WORK_DIR)
 	mkdir -p $(OUTPUT_DIR)
-	$(VHDLC) -i --workdir=$(WORK_DIR) $(SOURCES) $(CLOCK) $(TESTBENCH) $(ROOT)
+	$(VHDLC) -i --workdir=$(WORK_DIR) $(VHDL_FILES)
 	$(VHDLC) -m --workdir=$(WORK_DIR) $(EUT)
 	$(VHDLC) -r --workdir=$(WORK_DIR) $(EUT) --vcd=$(WAVEFORM)
 	$(GTKWAVE) $(WAVEFORM)
