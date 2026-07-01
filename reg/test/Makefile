@@ -4,21 +4,26 @@ GTKWAVE    = gtkwave
 WORK_DIR   = work
 OUTPUT_DIR = out
 WAVEFORM   = $(OUTPUT_DIR)/out.vcd
-EUT        = main_clk
+EUT        = reg_file_tle
 
-SOURCE_DIR = ../
-SOURCES    := $(wildcard $(SOURCE_DIR)/*.vhd)
-ROOT_DIR   = ../../
-DEPENDS    := $(wildcard $(ROOT_DIR)/*.vhd)
+SOURCE_DIR  = ../
+SOURCES     := $(wildcard $(SOURCE_DIR)/*.vhd)
+ROOT_DIR     = ../../
+ROOT        := $(wildcard $(ROOT_DIR)/*.vhd)
+CLOCK_DIR   := ../../clk
+CLOCK       := $(wildcard $(CLOCK_DIR)/*.vhd)
+
+
+TESTBENCH  := $(wildcard *.vhd)
 
 clean:
 	rm -rf $(WORK_DIR)
 	rm -rf $(OUTPUT_DIR)
 
-test: $(SOURCES) $(DEPENDS)
+test: $(SOURCES) $(ROOT) $(CLOCK) $(TESTBENCH)
 	mkdir -p $(WORK_DIR)
 	mkdir -p $(OUTPUT_DIR)
-	$(VHDLC) -i --workdir=$(WORK_DIR) $(SOURCES) $(DEPENDS)
+	$(VHDLC) -i --workdir=$(WORK_DIR) $(SOURCES) $(CLOCK) $(TESTBENCH) $(ROOT)
 	$(VHDLC) -m --workdir=$(WORK_DIR) $(EUT)
 	$(VHDLC) -r --workdir=$(WORK_DIR) $(EUT) --vcd=$(WAVEFORM)
 	$(GTKWAVE) $(WAVEFORM)

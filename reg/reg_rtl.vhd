@@ -6,7 +6,7 @@ architecture rtl of reg is
 begin
 	process (rst, clk)
 	begin
-		if rst = '0' then
+		if rst = '1' then
 			q_out <= Null32BitVector;
 		elsif clk = '1' and clk'event then
 			if enable = '1' then
