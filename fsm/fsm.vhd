@@ -1,43 +1,20 @@
-----------------------------------------------------------------------------------
--- Company: 
--- Engineer: 
--- 
--- Create Date: 05.07.2026 00:07:22
--- Design Name: 
--- Module Name: fsm - Behavioral
--- Project Name: 
--- Target Devices: 
--- Tool Versions: 
--- Description: 
--- 
--- Dependencies: 
--- 
--- Revision:
--- Revision 0.01 - File Created
--- Additional Comments:
--- 
-----------------------------------------------------------------------------------
+use WORK.cpu_defs_pack.all;
+
+entity FSM is
+	port (
+		clk       : in  bit;
+		rst       : in  bit;
+		mem_read  : in  bit;
+		mem_write : in  bit;
+		branch    : in  bit;
+		jump      : in  bit;
+		alu_cond  : in  bit;
+		pmem_en   : out bit;
+		tmp_en    : out bit;
+		dmem_en   : out bit;
+		rf_wr_en  : out bit;
+		pc_ctrl   : out bit_vector(1 downto 0)
+	);
+end entity FSM;
 
 
-library IEEE;
-use IEEE.STD_LOGIC_1164.ALL;
-
--- Uncomment the following library declaration if using
--- arithmetic functions with Signed or Unsigned values
---use IEEE.NUMERIC_STD.ALL;
-
--- Uncomment the following library declaration if instantiating
--- any Xilinx leaf cells in this code.
---library UNISIM;
---use UNISIM.VComponents.all;
-
-entity fsm is
---  Port ( );
-end fsm;
-
-architecture Behavioral of fsm is
-
-begin
-
-
-end Behavioral;
