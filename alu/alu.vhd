@@ -10,5 +10,4 @@ entity alu is
     func    : in  AluFuncType; 
     result  : out RegDataType 
   );
-  
 end entity alu;
