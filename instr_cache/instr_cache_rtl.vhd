@@ -1,6 +1,6 @@
 architecture rtl of instr_cache is
 
-	use WORK.cpu_defs_pack.all
+	use WORK.cpu_defs_pack.all;
 
 begin
 	process(clk)

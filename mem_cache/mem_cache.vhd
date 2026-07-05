@@ -3,11 +3,11 @@ use WORK.mem_defs_pack.all;
 
 entity mem_cache is
 	port(
-		mode_in			: in  
-		addr_in			: in 
-		wr_data_in  : in 
-		mode_out		: out 
-		addr_out		: out 
-		wr_data_out : out 
-		enable      : in );
+		mode_in			: in  MemModeType; 
+		addr_in			: in  BusDataType;
+		wr_data_in  : in  BusDataType;
+		mode_out		: out MemModeType;
+		addr_out		: out BusDataType;
+		wr_data_out : out BusDataType;
+		enable      : in  bit );
 end mem_cache;
