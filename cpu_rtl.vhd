@@ -96,7 +96,8 @@ begin
 		wr_addr  => reg_wr_a,
 		rd2_data => reg_rd2_d,
 		rd2_addr => reg_rd2_a,
-		clk      => cpu_main_clock );
+		clk      => cpu_main_clock,
+		reset    => cpu_reset );
 
 	pc_control: entity WORK.pcctrl(rtl) port map(
 		clk							=> cpu_main_clock,
@@ -107,19 +108,20 @@ begin
 		immediate				=> cmd_immediate,
 		pc_out					=> curr_pc,
 		pc_imm					=> branch_imm,
-		pmem_addr				=> prog_mem_addr );
+		pmem_addr				=> prog_mem_addr,
+		reset 					=> cpu_reset );
 
 	operand_control: entity WORK.operand_mux(rtl) port map(
 		reg_data1		=> reg_rd1_d,
 		reg_data2		=> reg_rd2_d,
 		immediate		=> cmd_immediate,
-		pc				=> curr_pc,
-		pc_ctrl_imm		=> branch_imm,
+		pc					=> curr_pc,
+		pc_ctrl_imm	=> branch_imm,
 		sel_alu_a		=> ctrl_sel_alu_a,
 		sel_alu_b		=> ctrl_sel_alu_b,
 		sel_mem			=> ctrl_sel_mem,
-		alu_a			=> alu_a_in,
-		alu_b			=> alu_b_in,
+		alu_a				=> alu_a_in,
+		alu_b				=> alu_b_in,
 		mem_store		=> cm_data_w );
 
 	decoder: entity WORK.instr_decoder(rtl) port map(

@@ -9,12 +9,16 @@ begin
 	wr_dmux:  entity WORK.dmux_1x32(rtl) port map(wr_addr, '1', wr, wr_dmux_out);
 
 	reg1: for i in 0 to 31 generate
-		reg2: entity WORK.reg(rtl) port map(wr_data, clk, '0', wr_dmux_out(i), reg_arr_data(i));
+		reg2: entity WORK.reg(rtl) port map(wr_data, clk, reset, wr_dmux_out(i), reg_arr_data(i));
 	end generate;
 
-	process(clk)
+	process(clk, reset)
 	begin
-		if clk = '1' and clk'event then
+
+		if reset = '1' and then
+			rd1_data <= Null32BitVector;
+			rd2_data <= Null32BitVector;
+		elsif clk = '1' and clk'event then
 			case rd1_addr is
 				when "00000" => rd1_data <= Null32BitVector;
 				when "00001" => rd1_data <= reg_arr_data(1);

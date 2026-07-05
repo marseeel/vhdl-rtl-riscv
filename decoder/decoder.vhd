@@ -24,6 +24,7 @@ entity instr_decoder is
 		mem_unsigned : out bit;                    
 		branch       : out bit;                    
 		jump         : out bit;                    
-		wr_sel       : out WrMuxSelectorType
+		wr_sel       : out WrMuxSelectorType;
+		should_halt  : out bit
 	);
 end entity instr_decoder;

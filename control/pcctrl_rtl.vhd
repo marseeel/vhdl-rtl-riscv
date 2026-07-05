@@ -10,7 +10,7 @@ begin
 	pc_register_inst: entity WORK.reg(rtl) port map(
 		d_in   => alu_result,
 		clk    => clk,
-		rst    => '0',
+		rst    => reset,
 		enable => write_pc,
 		q_out  => pc_reg
 	);

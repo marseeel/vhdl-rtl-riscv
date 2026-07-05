@@ -12,6 +12,7 @@ entity pcctrl is
 		
 		pc_out          : out RegDataType;
 		pc_imm          : out RegDataType;
-		pmem_addr       : out AddrType
+		pmem_addr       : out AddrType;
+		reset						: in  bit;
 	);
 end pcctrl;

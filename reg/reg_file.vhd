@@ -9,5 +9,6 @@ entity reg_file is
 		wr_addr  : in  RegAddrType;
 		rd2_data : out RegDataType;
 		rd2_addr : in  RegAddrType;
-		clk      : in  bit );
+		clk      : in  bit;
+		reset    : in  bit );
 end reg_file;
