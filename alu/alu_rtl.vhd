@@ -67,6 +67,7 @@ begin
 
     process(func, adder_out, and_out, or_out, xor_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, cmp_ge_out, cmp_geu_out, a)
         begin
+            branch_cond <= '0';
             case func is
                 when FuncAdd	 	=> result <= adder_out;     -- ADD
                 when FuncSub	 	=> result <= adder_out;     -- SUB
@@ -74,11 +75,17 @@ begin
                 when FuncOr 	 	=> result <= or_out;        -- OR
                 when FuncXor	 	=> result <= xor_out;       -- XOR
                 when FuncCmpEq  => result <= cmp_eq_out;    -- EQ
+                                   branch_cond <= cmp_eq_out(0);
                 when FuncCmpNeq => result <= cmp_neq_out;   -- NEQ
+                                   branch_cond <= cmp_neq_out(0);
                 when FuncCmpLt  => result <= cmp_lt_out;    -- LT
+                                   branch_cond <= cmp_lt_out(0);
                 when FuncCmpLtu => result <= cmp_ltu_out;   -- LTU
+                                   branch_cond <= cmp_ltu_out(0);
                 when FuncCmpGe  => result <= cmp_ge_out;    -- GE
+                                   branch_cond <= cmp_ge_out(0);
                 when FuncCmpGeu => result <= cmp_geu_out;   -- GEU
+                                   branch_cond <= cmp_geu_out(0);
                 when others => result <= a;
         end case;
       end process;
