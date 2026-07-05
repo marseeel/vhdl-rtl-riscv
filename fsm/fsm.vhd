@@ -1,11 +1,12 @@
 use WORK.cpu_defs_pack.all;
 
-entity FSM is
+entity controller is
 	port (
 		clk       : in  bit;
 		rst       : in  bit;
 		mem_read  : in  bit;
 		mem_write : in  bit;
+		reg_write : in  bit;
 		branch    : in  bit;
 		jump      : in  bit;
 		alu_cond  : in  bit;
@@ -15,6 +16,4 @@ entity FSM is
 		rf_wr_en  : out bit;
 		pc_ctrl   : out bit_vector(1 downto 0)
 	);
-end entity FSM;
-
-
+end entity controller;
