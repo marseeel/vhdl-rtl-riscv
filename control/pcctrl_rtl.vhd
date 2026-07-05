@@ -1,24 +1,28 @@
 architecture rtl of pcctrl is
 	use WORK.cpu_defs_pack.all;
 
-	signal pc_reg         : RegDataType := Null32BitVector;
-	signal branch_bit_reg : bit := '0';
+	signal pc_reg         : RegDataType;
+	signal branch_bit_reg : bit;
 
 begin
 
-	-- PC Register and Branch Bit Register (CMP Result)
-	process(clk)
-	begin
-		if clk = '1' and clk'event then
-			if write_pc = '1' then
-				pc_reg <= alu_result;
-			end if;
-			
-			if write_branch = '1' then
-				branch_bit_reg <= alu_branch_cond;
-			end if;
-		end if;
-	end process;
+	-- PC Register using the 32 bit register component
+	pc_register_inst: entity WORK.reg(rtl) port map(
+		d_in   => alu_result,
+		clk    => clk,
+		rst    => '0',
+		enable => write_pc,
+		q_out  => pc_reg
+	);
+
+	-- Branch Condition Register using the 1 bit register component
+	branch_register_inst: entity WORK.reg_1bit(rtl) port map(
+		d_in   => alu_branch_cond,
+		clk    => clk,
+		rst    => '0',
+		enable => write_branch,
+		q_out  => branch_bit_reg
+	);
 
 	pc_out <= pc_reg;
 
