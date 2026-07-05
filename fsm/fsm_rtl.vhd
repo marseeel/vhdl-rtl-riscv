@@ -1,4 +1,4 @@
-architecture rtl of controller is
+architecture rtl of fsm is
 	type StateType is (IF_STATE, DE_EX_STATE, MEM_STATE, RD_STATE);
 	signal state : StateType;
 begin

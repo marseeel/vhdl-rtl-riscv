@@ -1,6 +1,6 @@
 use WORK.cpu_defs_pack.all;
 
-entity controller is
+entity fsm is
 	port (
 		clk       : in  bit;
 		rst       : in  bit;
@@ -16,4 +16,4 @@ entity controller is
 		rf_wr_en  : out bit;
 		pc_ctrl   : out bit_vector(1 downto 0)
 	);
-end entity controller;
+end entity fsm;

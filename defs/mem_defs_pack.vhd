@@ -17,6 +17,7 @@ package mem_defs_pack is
 	constant WriteW  : MemModeType  := "0110";
 	constant WriteH  : MemModeType  := "0111";
 	constant WriteB  : MemModeType  := "1000";
+	constant Invalid : MemModeType  := "1001";
 	constant DumpMem : MemModeType  := "1111";    
 
 	constant MemProgramFilename : string := "program_memory.b";

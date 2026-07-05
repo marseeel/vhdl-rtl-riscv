@@ -1,7 +1,8 @@
 use WORK.cpu_defs_pack.all;
 use WORK.alu_defs_pack.all;
 use WORK.reg_defs_pack.all;
-
+use WORK.mem_defs_pack.all;
+use WORK.decoder_defs_pack.all;
 
 entity instr_decoder is
 	port (
@@ -20,8 +21,7 @@ entity instr_decoder is
 		reg_write    : out bit;
 		mem_read     : out bit;
 		mem_write    : out bit;
-		mem_width    : out bit_vector(1 downto 0); 
-		mem_unsigned : out bit;                    
+		mem_mode		 : out MemModeType;
 		branch       : out bit;                    
 		jump         : out bit;                    
 		wr_sel       : out WrMuxSelectorType;
