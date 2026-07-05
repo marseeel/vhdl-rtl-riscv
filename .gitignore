@@ -6,4 +6,6 @@ alu_tb
 work
 *.save
 .*.swp
+*.b
 out
+*.txt
