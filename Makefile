@@ -4,7 +4,7 @@ GTKWAVE    = gtkwave
 WORK_DIR   = work
 OUTPUT_DIR = out
 WAVEFORM   = $(OUTPUT_DIR)/out.vcd
-EUT        = cpu
+EUT        = cpu_test_tle
 
 ROOT_DIR     = ./
 ROOT        := $(wildcard $(ROOT_DIR)/*.vhd)

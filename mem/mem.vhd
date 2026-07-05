@@ -10,5 +10,6 @@ entity mem is
 		w_en			: in  bit;
     addr      : in  BusDataType;
     data_in   : in  BusDataType;
-    data_out  : out BusDataType );
+    data_out  : out BusDataType;
+    is_halted : in  bit );
 end mem;

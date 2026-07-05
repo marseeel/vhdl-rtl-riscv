@@ -9,11 +9,16 @@ architecture func of mem is
 	use WORK.tracer_pack.all;
 
   begin
-    process(mode, w_en, addr, data_in)
+    process(mode, w_en, addr, data_in, is_halted)
 			variable mem_matrix  : MemType := init_memory(MemProgramFilename);
 	    variable addr_int    : natural;
 	    variable data_in_int : integer;
     begin
+
+		if is_halted = '1' and is_halted'event then
+			dump_memory(mem_matrix, MemDumpFilename);
+			wait;
+		end if;
 
 		addr_int    := to_integer(UNSIGNED(addr));
 --    data_in_int := to_integer(UNSIGNED(data_in));

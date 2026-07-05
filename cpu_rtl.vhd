@@ -1,10 +1,11 @@
-architecture tle of cpu is
+architecture rtl of cpu is
 
 	use WORK.cpu_defs_pack.all;
 	use WORK.reg_defs_pack.all;
 	use WORK.alu_defs_pack.all;
+	use WORK.mem_defs_pack.all;
 
-	signal main_clock : bit;
+--	signal cpu_main_clock : bit;
 
 --	cpu <-> mem signals
 --	for some reason pmem and dmem have split signals on slides 
@@ -12,10 +13,10 @@ architecture tle of cpu is
 --	here all of them are defined but only cm_data_* are used in entity port map below
 	signal cm_pc_addr    : RegDataType;
 	signal cm_instr_in   : InstrType;
-	signal cm_mem_addr   : AddrType;
+--	signal cpu_mem_addr   : AddrType;
 	signal cm_data_w     : BusDataType;
-	signal cm_w_en       : bit;
-	signal cm_data_r     : BusDataType;
+--	signal cpu_mem_mode       : bit;
+--	signal cpu_data_in     : BusDataType;
 
 --	alu signals
 	signal alu_out			: RegDataType;
@@ -27,7 +28,7 @@ architecture tle of cpu is
 --  register file signals
 	signal wr_mux_sel    : WrMuxSelectorType;
 	signal wr_mux_pc     : RegDataType;
---	signal wr_mux_mem    : RegDataType; cm_data_r  mem <=> wr mux
+--	signal wr_mux_mem    : RegDataType; cpu_data_in  mem <=> wr mux
 --	signal wr_mux_alu    : RegDataType; alu_out    alu <=> wr mux
 --	signal wr_mux_enable : bit; reg_wr   wr mux is active only when we need to write to registers anyways???
 	signal wr_mux_out		 : RegDataType;
@@ -42,11 +43,11 @@ architecture tle of cpu is
 	
 
 -- pc Control signals
-	signal store_pc			: bit;
+	signal store_pc					: bit;
 	signal store_alu_branch	: bit;
-	signal curr_pc			: RegDataType;
-	signal branch_imm		: RegDataType;
-	signal prog_mem_addr	: AddrType;
+	signal curr_pc					: RegDataType;
+	signal branch_imm				: RegDataType;
+	signal prog_mem_addr		: AddrType;
 	
 -- Operand MUX signals
 	signal ctrl_sel_alu_a   : bit_vector(1 downto 0) := "00";
@@ -54,7 +55,7 @@ architecture tle of cpu is
 	signal ctrl_sel_mem     : bit := '0';
 	
 -- Decoder Signals
-	signal cmd_immediate	: RegDataType;
+	signal cmd_immediate		: RegDataType;
 	signal dec_alu_func     : AluFuncType;
 	signal dec_alu_src_imm  : bit;
 	signal dec_alu_a_sel    : bit_vector(1 downto 0);
@@ -67,31 +68,25 @@ architecture tle of cpu is
 	signal dec_jump         : bit;
 	signal dec_wr_sel       : WrMuxSelectorType;
 
+	signal dummy : MemModeType;
+	signal dummy1 : BusDataType;
+
 begin 
-	clock: entity WORK.main_clk(func) port map(
-		clk => main_clock );
 
---	???
-	memory: entity WORK.mem(func) port map(
-		w_en		 => cm_w_en,
-		addr		 => cm_mem_addr,
-		data_in  => cm_data_w,
-		data_out => cm_data_r );
-
-	main_alu: entity WORK.alu(func) port map(
-		a			 => alu_a_in,
-		b      => alu_b_in,
-		func   => alu_func,
-		result => alu_out,
+	main_alu: entity WORK.alu(rtl) port map(
+		a						=> alu_a_in,
+		b     			=> alu_b_in,
+		func  			=> alu_func,
+		result 			=> alu_out,
 		branch_cond => alu_branch );
 
 	wr_multiplexer: entity WORK.wr_mux(rtl) port map(
-		select_output	=> wr_mux_sel,
-		pc_in			=> curr_pc,
-		mem_in			=> cm_data_r,
-		alu_in			=> alu_out,
-		enable			=> reg_wr,  -- most likely???
-		wr_out			=> wr_mux_out );
+		select_output	=> dec_wr_sel,
+		pc_in		    	=> curr_pc,
+		mem_in		  	=> cpu_data_in,
+		alu_in		  	=> alu_out,
+		enable		  	=> reg_wr,  -- most likely???
+		wr_out		  	=> wr_mux_out );
 
 	register_file: entity WORK.reg_file(rtl) port map(
 		rd1_data => reg_rd1_d,
@@ -101,18 +96,18 @@ begin
 		wr_addr  => reg_wr_a,
 		rd2_data => reg_rd2_d,
 		rd2_addr => reg_rd2_a,
-		clk      => main_clock );
+		clk      => cpu_main_clock );
 
 	pc_control: entity WORK.pcctrl(rtl) port map(
-		clk				=> main_clock,
-		write_pc		=> store_pc,
-		write_branch	=> store_alu_branch,
+		clk							=> cpu_main_clock,
+		write_pc				=> store_pc,
+		write_branch		=> store_alu_branch,
 		alu_branch_cond	=> alu_branch,
-		alu_result		=> alu_out,
-		immediate		=> cmd_immediate,
-		pc_out			=> curr_pc,
-		pc_imm			=> branch_imm,
-		pmem_addr		=> prog_mem_addr );
+		alu_result			=> alu_out,
+		immediate				=> cmd_immediate,
+		pc_out					=> curr_pc,
+		pc_imm					=> branch_imm,
+		pmem_addr				=> prog_mem_addr );
 
 	operand_control: entity WORK.operand_mux(rtl) port map(
 		reg_data1		=> reg_rd1_d,
@@ -145,4 +140,17 @@ begin
 		jump         => dec_jump,
 		wr_sel       => dec_wr_sel );
 
-end tle;
+	instruction_cache: entity WORK.instr_cache(rtl) port map(
+		instr_in  => cpu_data_in,
+		instr_out => cm_instr_in,
+		clk			  => cpu_main_clock );
+
+	memory_cache: entity WORK.mem_cache(rtl) port map(
+			mode_in		  => dummy,
+			addr_in		  => alu_out,
+			wr_data_in  => dummy1,
+			mode_out    => cpu_mem_mode,
+			addr_out	  => cpu_mem_addr,
+			wr_data_out => cpu_data_out,
+			enable		  => cpu_main_clock );
+end rtl;
