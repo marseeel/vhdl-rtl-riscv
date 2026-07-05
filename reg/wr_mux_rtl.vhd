@@ -9,7 +9,7 @@ begin
 		if enable = '0' then
 			wr_out <= Null32BitVector;
 		else
-			case select_outpur is
+			case select_output is
 				when NoOutput  => wr_out <= Null32BitVector;
 				when PcOutput  => wr_out <= pc_in;
 				when MemOutput => wr_out <= mem_in;

@@ -9,5 +9,5 @@ entity wr_mux is
 		alu_in			  : in  RegDataType;
 		enable			  : in  bit;
 		wr_out			  : out RegDataType );
-end wr_mux
+end wr_mux;
 		
