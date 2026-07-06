@@ -62,8 +62,8 @@ architecture rtl of cpu is
 -- mem addr pmem/dmem mux signals
 	signal mem_mux_dmem_addr_in : BusDataType;
 	signal mem_mux_dmem_data_in : BusDataType;
-	signal mem_mux_dmem_mode_in : BusDataType;
-	signal mem_mux_pmem_wr_en   : bit;
+	signal mem_mux_dmem_mode_in : MemModeType;
+	signal mem_mux_dmem_wr_en   : bit;
 	
 begin 
 
@@ -124,7 +124,7 @@ begin
 		rs2_addr     => reg_rd2_a,
 		rd_addr      => reg_wr_a,
 		imm          => cmd_immediate,
-		alu_func     => dec_alu_func,
+		alu_func     => alu_func,
 		alu_src_imm  => dec_alu_src_imm,
 		alu_a_sel    => dec_alu_a_sel,
 		reg_write    => dec_reg_write,
@@ -162,13 +162,13 @@ begin
 			wr_data_in  => ctrl_mem_store,
 			mode_out    => mem_mux_dmem_mode_in,
 			addr_out	  => mem_mux_dmem_addr_in,
-			wr_data_out => mem_mux_wr_en,
+			wr_data_out => mem_mux_dmem_data_in,
 			enable		  => fsm_tmp_enable );
 
 	dmem_pmem_mux: entity WORK.mem_mux(rtl) port map(
 		pmem_addr_in => curr_pc,
 		dmem_addr_in => mem_mux_dmem_addr_in,
-		dmem_data_in => mem_mux_data_in,
+		dmem_data_in => mem_mux_dmem_data_in,
 		dmem_mode_in => mem_mux_dmem_mode_in,
 		dmem_wr_en   => mem_mux_dmem_wr_en,
 		pmem_enable  => fsm_pmem_enable,

@@ -5,11 +5,11 @@ begin
 	begin
 		-- ALU A Selection
 		case sel_alu_a is
-			when "00" =>
+			when RegDataSel =>
 				alu_a <= reg_data1;
-			when "01" =>
+			when PcSel =>
 				alu_a <= pc;
-			when "10" =>
+			when ImmSel =>
 				alu_a <= immediate;
 			when others =>
 				alu_a <= Null32BitVector;

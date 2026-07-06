@@ -28,7 +28,7 @@ begin
 		branch       <= '0';
 		jump         <= '0';
 		alu_src_imm  <= '0';
-		alu_a_sel    <= "00";
+		alu_a_sel    <= RegDataSel;
 		wr_sel       <= NoOutput;
 		alu_func     <= FuncAdd;
 		imm          <= (others => '0');
@@ -130,7 +130,7 @@ begin
 			when OP_LUI =>
 				reg_write   <= '1';
 				wr_sel      <= AluOutput;
-				alu_a_sel   <= "01";
+				alu_a_sel   <= PcSel;
 				alu_src_imm <= '1';
 				alu_func    <= FuncAdd;
 				imm <= instr(31 downto 12) & "000000000000";
@@ -138,7 +138,7 @@ begin
 			when OP_AUIPC =>
 				reg_write   <= '1';
 				wr_sel      <= AluOutput;
-				alu_a_sel   <= "10";
+				alu_a_sel   <= ImmSel;
 				alu_src_imm <= '1';
 				alu_func    <= FuncAdd;
 				imm <= instr(31 downto 12) & "000000000000";

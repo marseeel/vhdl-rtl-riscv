@@ -16,7 +16,7 @@ entity instr_decoder is
 
 		alu_func     : out AluFuncType;
 		alu_src_imm  : out bit;                    
-		alu_a_sel    : out bit_vector(1 downto 0); 
+		alu_a_sel    : out AluSelType; 
 
 		reg_write    : out bit;
 		mem_read     : out bit;

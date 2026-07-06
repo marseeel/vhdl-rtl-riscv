@@ -13,6 +13,6 @@ entity mem_mux is
 		dmem_enable  : in  bit;
 		mem_addr_out : out BusDataType;
 		mem_data_out : out BusDataType;
-		mem_mode_out : out BusDataType;
+		mem_mode_out : out MemModeType;
 		mem_w_enable : out bit );
 end mem_mux;

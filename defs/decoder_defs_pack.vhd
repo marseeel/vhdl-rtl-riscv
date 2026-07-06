@@ -40,4 +40,10 @@ package decoder_defs_pack is
 	constant F3_SH : Func3Type := "001";
 	constant F3_SW : Func3Type := "010";
 
+	subtype AluSelType is bit_vector(1 downto 0);
+
+	constant RegDataSel : AluSelType := "00";
+	constant PcSel			: AluSelType := "01";
+	constant ImmSel			: AluSelType := "10";
+
 end decoder_defs_pack;
