@@ -30,7 +30,10 @@ begin
                  '1' when FuncCmpGeu,
                  '0' when others; 
 
-    adder_inst: entity WORK.alu_adder
+    adder_inst: entity WORK.alu_adder(rtl)
+        generic map (
+          width => 32
+        )
         port map (
           a      => a,
           b      => b,
