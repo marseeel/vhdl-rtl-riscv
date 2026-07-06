@@ -1,5 +1,6 @@
+use WORK.cpu_defs_pack.all;
+
 architecture rtl of pcctrl is
-	use WORK.cpu_defs_pack.all;
 
 	signal pc_reg             : RegDataType;
 	signal pc_reg_in          : RegDataType;
@@ -7,10 +8,14 @@ architecture rtl of pcctrl is
 	signal pc_add_b           : bit_vector(15 downto 0);
 	signal pc_internal_add_16 : bit_vector(15 downto 0);
 	signal pc_internal_add    : RegDataType;
+	
+	signal pc_write_enable    : bit;
 
 begin
 
-	pc_add_b <= immediate(15 downto 0) when alu_branch_cond = '1' else "0000000000000100";
+	pc_write_enable <= write_pc or write_branch;
+
+	pc_add_b <= immediate(15 downto 0) when (write_branch = '1' and sel_pc_alu = '0' and alu_branch_cond = '1') else "0000000000000100";
 
 	pc_adder_inst: entity WORK.alu_adder(rtl)
 		generic map (
@@ -39,12 +44,13 @@ begin
 		d_in   => pc_reg_in,
 		clk    => clk,
 		rst    => reset,
-		enable => write_pc,
+		enable => pc_write_enable,
 		q_out  => pc_reg
 	);
 
 	pc_out    <= pc_reg;
 	pc_imm    <= pc_internal_add;
-	pmem_addr <= pc_reg(AddrSize-1 downto 0);
 
 end rtl;
+
+

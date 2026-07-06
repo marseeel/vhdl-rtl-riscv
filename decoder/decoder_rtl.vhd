@@ -25,7 +25,7 @@ begin
 		mem_read		 <= '0';
 		mem_write    <= '0';
 		mem_mode		 <= Invalid;
-		mem_unsigned <= '0';
+		--mem_unsigned <= '0';
 		branch       <= '0';
 		jump         <= '0';
 		sel_pc_alu   <= '0';
@@ -127,6 +127,7 @@ begin
 			when OP_JAL =>
 				reg_write <= '1';
 				jump      <= '1';
+				sel_pc_alu <= '1';
 				operand_ALU_a <= AluASelPC;
 				operand_ALU_b <= AluBSelImm;
 				wr_sel    <= PcOutput;
@@ -139,7 +140,6 @@ begin
 				operand_ALU_a <= AluASelReg1;
 				operand_ALU_b <= AluBSelImm;
 				wr_sel      <= PcOutput;
-				alu_src_imm <= '1';
 				alu_func    <= FuncAdd;
 				imm <= (31 downto 12 => instr(31)) & instr(31 downto 20);
 

@@ -30,7 +30,7 @@ begin
 		end if;
 	end process;
 
-	output_proc: process(state, mem_read, mem_write, reg_write, branch, jump, alu_cond)
+	output_proc: process(state, mem_read, mem_write, reg_write, branch, jump)
 	begin
 		pmem_en  <= '0';
 		tmp_en   <= '0';
@@ -45,7 +45,7 @@ begin
 			when DE_EX_STATE =>
 				tmp_en <= '1';
 				if mem_read = '0' and mem_write = '0' and reg_write = '0' then
-					if branch = '1' and alu_cond = '1' then
+					if branch = '1' then
 						pc_ctrl <= "10";
 					else
 						pc_ctrl <= "01";

@@ -9,7 +9,6 @@ entity fsm is
 		reg_write : in  bit;
 		branch    : in  bit;
 		jump      : in  bit;
-		alu_cond  : in  bit;
 		pmem_en   : out bit;
 		tmp_en    : out bit;
 		dmem_en   : out bit;
