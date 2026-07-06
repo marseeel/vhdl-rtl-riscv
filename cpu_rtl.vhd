@@ -4,6 +4,8 @@ architecture rtl of cpu is
 	use WORK.reg_defs_pack.all;
 	use WORK.alu_defs_pack.all;
 	use WORK.mem_defs_pack.all;
+	use WORK.ctrl_defs_pack.all;
+	use WORK.rtl_components.all;
 
 	signal cached_instr   : InstrType;
 
@@ -42,14 +44,15 @@ architecture rtl of cpu is
 -- Decoder Signals
 	signal cmd_immediate		: RegDataType;
 	signal dec_alu_func     : AluFuncType;
-	signal dec_alu_src_imm  : bit;
-	signal dec_alu_a_sel    : bit_vector(1 downto 0);
+	signal dec_operand_alu_a : AluASelType;
+	signal dec_operand_alu_b : AluBSelType;
 	signal dec_reg_write    : bit;
 	signal dec_mem_read			: bit;
 	signal dec_mem_write		: bit;
 	signal dec_mem_mode			: MemModeType;
 	signal dec_branch       : bit;
 	signal dec_jump         : bit;
+	signal dec_sel_pc_alu   : bit;
 	signal dec_wr_sel       : WrMuxSelectorType;
 
 -- fsm signals
@@ -97,6 +100,8 @@ begin
 		clk							=> cpu_main_clock,
 		write_pc				=> store_pc,
 		write_branch		=> store_alu_branch,
+		jump            => dec_jump,
+		sel_pc_alu      => dec_sel_pc_alu,
 		alu_branch_cond	=> alu_branch,
 		alu_result			=> alu_out,
 		immediate				=> cmd_immediate,
@@ -111,12 +116,10 @@ begin
 		immediate		=> cmd_immediate,
 		pc					=> curr_pc,
 		pc_ctrl_imm	=> branch_imm,
-		sel_alu_a		=> ctrl_sel_alu_a,
-		sel_alu_b		=> ctrl_sel_alu_b,
-		sel_mem			=> ctrl_sel_mem,
+		sel_alu_a		=> dec_operand_alu_a,
+		sel_alu_b		=> dec_operand_alu_b,
 		alu_a				=> alu_a_in,
-		alu_b				=> alu_b_in,
-		mem_store		=> ctrl_mem_store );
+		alu_b				=> alu_b_in );
 
 	decoder: entity WORK.instr_decoder(rtl) port map(
 		instr        => cached_instr,
@@ -124,9 +127,9 @@ begin
 		rs2_addr     => reg_rd2_a,
 		rd_addr      => reg_wr_a,
 		imm          => cmd_immediate,
-		alu_func     => alu_func,
-		alu_src_imm  => dec_alu_src_imm,
-		alu_a_sel    => dec_alu_a_sel,
+		alu_func     => dec_alu_func,
+		operand_ALU_a => dec_operand_alu_a,
+		operand_ALU_b => dec_operand_alu_b,
 		reg_write    => dec_reg_write,
 		mem_read     => dec_mem_read,
 		mem_write		 => dec_mem_write,
@@ -134,6 +137,7 @@ begin
 		branch       => dec_branch,
 		jump         => dec_jump,
 		wr_sel       => dec_wr_sel,
+		sel_pc_alu   => dec_sel_pc_alu,
 		should_halt  => cpu_is_halted );
 
 	fsm_control: entity WORK.fsm(rtl) port map(
