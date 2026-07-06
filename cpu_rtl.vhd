@@ -42,8 +42,8 @@ architecture rtl of cpu is
 	signal ctrl_mem_store : BusDataType;
 	
 -- Decoder Signals
-	signal cmd_immediate		: RegDataType;
-	signal dec_alu_func     : AluFuncType;
+	signal cmd_immediate	   : RegDataType;
+	signal dec_alu_func  	   : AluFuncType;
 	signal dec_operand_alu_a : AluASelType;
 	signal dec_operand_alu_b : AluBSelType;
 	signal dec_reg_write    : bit;
@@ -56,11 +56,11 @@ architecture rtl of cpu is
 	signal dec_wr_sel       : WrMuxSelectorType;
 
 -- fsm signals
-	signal fsm_pmem_enable				: bit;
-	signal fsm_tmp_enable				: bit;
-	signal fsm_dmem_enable				: bit;
+	signal fsm_pmem_enable							: bit;
+	signal fsm_tmp_enable								: bit;
+	signal fsm_dmem_enable							: bit;
 	signal fsm_register_file_wr_enable	: bit;
-	signal fsm_pc_ctrl					: bit_vector(1 downto 0);
+	signal fsm_pc_ctrl									: bit_vector(1 downto 0);
 
 -- mem addr pmem/dmem mux signals
 	signal mem_mux_dmem_addr_in : BusDataType;
