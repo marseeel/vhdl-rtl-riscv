@@ -15,7 +15,8 @@ architecture tle of cpu_test_tle is
 begin
 	primary_clock: entity WORK.main_clk(func) port map(
 		clk   => to_cpu_main_clock,
-		reset => to_cpu_reset );
+		reset => to_cpu_reset,
+		halt  => from_cpu_is_halted );
 
 	memory: entity WORK.mem(func) port map(
 		mode		  => from_cpu_mem_mode,
