@@ -5,6 +5,7 @@ entity pcctrl is
 		clk             : in  bit;
 		write_pc        : in  bit;
 		write_branch    : in  bit;
+		jump 			: in  bit;
 		
 		sel_pc_alu		: in bit;
 		
@@ -14,7 +15,6 @@ entity pcctrl is
 				
 		pc_out          : out RegDataType;
 		pc_imm          : out RegDataType;
-		pmem_addr       : out AddrType;
 		reset			: in  bit
 	);
 end pcctrl;

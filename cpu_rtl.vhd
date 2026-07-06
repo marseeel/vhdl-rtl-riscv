@@ -56,11 +56,11 @@ architecture rtl of cpu is
 	signal dec_wr_sel       : WrMuxSelectorType;
 
 -- fsm signals
-	signal fsm_pmem_enable					   : bit;
-	signal fsm_tmp_enable  						 : bit;
-	signal fsm_dmem_enable					   : bit;
-	signal fsm_register_file_wr_enable : bit;
-	signal fsm_pc_ctrl					       : bit; --bit_vector(1 downto 0);
+	signal fsm_pmem_enable				: bit;
+	signal fsm_tmp_enable				: bit;
+	signal fsm_dmem_enable				: bit;
+	signal fsm_register_file_wr_enable	: bit;
+	signal fsm_pc_ctrl					: bit_vector(1 downto 0);
 
 -- mem addr pmem/dmem mux signals
 	signal mem_mux_dmem_addr_in : BusDataType;
@@ -69,6 +69,47 @@ architecture rtl of cpu is
 	signal mem_mux_dmem_wr_en   : bit;
 	
 begin 
+
+	store_pc         <= fsm_pc_ctrl(0);
+	store_alu_branch <= fsm_pc_ctrl(1);
+
+	fsm_control: entity WORK.fsm(rtl) port map(
+		clk				=> cpu_main_clock,
+		rst				=> cpu_reset,
+		mem_read		=> dec_mem_read,
+		mem_write		=> dec_mem_write,
+		reg_write		=> dec_reg_write,
+		branch			=> dec_branch,
+		jump			=> dec_jump,
+		pmem_en			=> fsm_pmem_enable,
+		tmp_en			=> fsm_tmp_enable,
+		dmem_en			=> fsm_dmem_enable,
+		rf_wr_en		=> fsm_register_file_wr_enable,
+		pc_ctrl			=> fsm_pc_ctrl );
+
+	instruction_cache: entity WORK.instr_cache(rtl) port map(
+		instr_in		=> cpu_data_in,
+		instr_out		=> cached_instr,
+		clk				=> fsm_pmem_enable );
+
+	decoder: entity WORK.instr_decoder(rtl) port map(
+		instr			=> cached_instr,
+		rs1_addr		=> reg_rd1_a,
+		rs2_addr		=> reg_rd2_a,
+		rd_addr			=> reg_wr_a,
+		imm				=> cmd_immediate,
+		alu_func		=> dec_alu_func,
+		operand_ALU_a	=> dec_operand_alu_a,
+		operand_ALU_b	=> dec_operand_alu_b,
+		reg_write		=> dec_reg_write,
+		mem_read		=> dec_mem_read,
+		mem_write		=> dec_mem_write,
+		mem_mode		=> dec_mem_mode,
+		branch			=> dec_branch,
+		jump			=> dec_jump,
+		wr_sel			=> dec_wr_sel,
+		sel_pc_alu		=> dec_sel_pc_alu,
+		should_halt		=> cpu_is_halted );
 
 	main_alu: entity WORK.alu(rtl) port map(
 		a						=> alu_a_in,
@@ -97,76 +138,37 @@ begin
 		reset    => cpu_reset );
 
 	pc_control: entity WORK.pcctrl(rtl) port map(
-		clk							=> cpu_main_clock,
-		write_pc				=> fsm_pc_ctrl,--store_pc,
-		write_branch		=> store_alu_branch, -- literally doesnt do anything at all
-		sel_pc_alu      => dec_sel_pc_alu,
+		clk				=> cpu_main_clock,
+		write_pc		=> store_pc,
+		write_branch	=> store_alu_branch,
+		jump			=> dec_jump,
+		sel_pc_alu		=> dec_sel_pc_alu,
 		alu_branch_cond	=> alu_branch,
-		alu_result			=> alu_out,
-		immediate				=> cmd_immediate,
-		pc_out					=> curr_pc,
-		pc_imm					=> branch_imm,
-		pmem_addr				=> prog_mem_addr,
-		reset 					=> cpu_reset );
+		alu_result		=> alu_out,
+		immediate		=> cmd_immediate,
+		pc_out			=> curr_pc,
+		pc_imm			=> branch_imm,
+		reset 			=> cpu_reset );
 
 	operand_control: entity WORK.operand_mux(rtl) port map(
 		reg_data1		=> reg_rd1_d,
 		reg_data2		=> reg_rd2_d,
 		immediate		=> cmd_immediate,
-		pc					=> curr_pc,
-		pc_ctrl_imm	=> branch_imm,
+		pc				=> curr_pc,
+		pc_ctrl_imm		=> branch_imm,
 		sel_alu_a		=> dec_operand_alu_a,
 		sel_alu_b		=> dec_operand_alu_b,
-		alu_a				=> alu_a_in,
-		alu_b				=> alu_b_in );
-
-	decoder: entity WORK.instr_decoder(rtl) port map(
-		instr        => cached_instr,
-		rs1_addr     => reg_rd1_a,
-		rs2_addr     => reg_rd2_a,
-		rd_addr      => reg_wr_a,
-		imm          => cmd_immediate,
-		alu_func     => dec_alu_func,
-		operand_ALU_a => dec_operand_alu_a,
-		operand_ALU_b => dec_operand_alu_b,
-		reg_write    => dec_reg_write,
-		mem_read     => dec_mem_read,
-		mem_write		 => dec_mem_write,
-		mem_mode		 => dec_mem_mode,
-		branch       => dec_branch,
-		jump         => dec_jump,
-		wr_sel       => dec_wr_sel,
-		sel_pc_alu   => dec_sel_pc_alu,
-		should_halt  => cpu_is_halted );
-
-	fsm_control: entity WORK.fsm(rtl) port map(
-		clk			  => cpu_main_clock,
-		rst			  => cpu_reset,
-		mem_read  => dec_mem_read,
-		mem_write => dec_mem_write,
-		reg_write => dec_reg_write,
-		branch    => dec_branch,
-		jump		  => dec_jump,
-		alu_cond  => alu_branch, -- ?????
-		pmem_en   => fsm_pmem_enable,
-		tmp_en    => fsm_tmp_enable,
-		dmem_en   => fsm_dmem_enable,
-		rf_wr_en  => fsm_register_file_wr_enable,
-		pc_ctrl   => fsm_pc_ctrl );
-
-	instruction_cache: entity WORK.instr_cache(rtl) port map(
-		instr_in  => cpu_data_in,
-		instr_out => cached_instr,
-		clk			  => fsm_pmem_enable );
+		alu_a			=> alu_a_in,
+		alu_b			=> alu_b_in );
 
 	memory_cache: entity WORK.mem_cache(rtl) port map(
-			mode_in		  => dec_mem_mode,
-			addr_in		  => alu_out,
-			wr_data_in  => reg_rd2_d,
-			mode_out    => mem_mux_dmem_mode_in,
-			addr_out	  => mem_mux_dmem_addr_in,
-			wr_data_out => mem_mux_dmem_data_in,
-			enable		  => fsm_tmp_enable );
+		mode_in			=> dec_mem_mode,
+		addr_in			=> alu_out,
+		wr_data_in		=> reg_rd2_d,
+		mode_out		=> mem_mux_dmem_mode_in,
+		addr_out		=> mem_mux_dmem_addr_in,
+		wr_data_out		=> mem_mux_dmem_data_in,
+		enable			=> fsm_tmp_enable );
 
 	dmem_pmem_mux: entity WORK.mem_mux(rtl) port map(
 		pmem_addr_in => curr_pc,

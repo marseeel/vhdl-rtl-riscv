@@ -30,14 +30,13 @@ begin
 		end if;
 	end process;
 
-	output_proc: process(state, mem_read, mem_write, reg_write, branch, jump, alu_cond)
+	output_proc: process(state, mem_read, mem_write, reg_write, branch, jump)
 	begin
 		pmem_en  <= '0';
 		tmp_en   <= '0';
 		dmem_en  <= '0';
 		rf_wr_en <= '0';
---		pc_ctrl  <= "00";
-		pc_ctrl  <= '0';
+		pc_ctrl  <= "00";
 
 		case state is
 			when IF_STATE =>
@@ -46,12 +45,10 @@ begin
 			when DE_EX_STATE =>
 				tmp_en <= '1';
 				if mem_read = '0' and mem_write = '0' and reg_write = '0' then
-					if branch = '1' and alu_cond = '1' then
---						pc_ctrl <= "10";
-						pc_ctrl <= '1';
+					if branch = '1' then
+						pc_ctrl <= "10";
 					else
---						pc_ctrl <= "01";
-						pc_ctrl <= '1';
+						pc_ctrl <= "01";
 					end if;
 				end if;
 
@@ -60,18 +57,15 @@ begin
 				if mem_read = '1' then
 					tmp_en <= '1';
 				else
---					pc_ctrl <= "01";
-					pc_ctrl <= '1';
+					pc_ctrl <= "01";
 				end if;
 
 			when RD_STATE =>
 				rf_wr_en <= '1';
 				if jump = '1' then
---					pc_ctrl <= "10";
-					pc_ctrl <= '1';
+					pc_ctrl <= "10";
 				else
---					pc_ctrl <= "01";
-					pc_ctrl <= '1';
+					pc_ctrl <= "01";
 				end if;
 		end case;
 	end process;

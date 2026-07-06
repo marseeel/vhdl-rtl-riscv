@@ -27,5 +27,6 @@ begin
 			when others =>
 				alu_b <= Null32BitVector;
 		end case;
+
 	end process;
 end rtl;
