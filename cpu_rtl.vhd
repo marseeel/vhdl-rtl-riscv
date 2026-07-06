@@ -58,6 +58,12 @@ architecture rtl of cpu is
 	signal fsm_dmem_enable					   : bit;
 	signal fsm_register_file_wr_enable : bit;
 	signal fsm_pc_ctrl					       : bit_vector(1 downto 0);
+
+-- mem addr pmem/dmem mux signals
+	signal mem_mux_dmem_addr_in : BusDataType;
+	signal mem_mux_dmem_data_in : BusDataType;
+	signal mem_mux_dmem_mode_in : BusDataType;
+	signal mem_mux_pmem_wr_en   : bit;
 	
 begin 
 
@@ -154,8 +160,22 @@ begin
 			mode_in		  => dec_mem_mode,
 			addr_in		  => alu_out,
 			wr_data_in  => ctrl_mem_store,
-			mode_out    => cpu_mem_mode,
-			addr_out	  => cpu_mem_addr,
-			wr_data_out => cpu_data_out,
+			mode_out    => mem_mux_dmem_mode_in,
+			addr_out	  => mem_mux_dmem_addr_in,
+			wr_data_out => mem_mux_wr_en,
 			enable		  => fsm_tmp_enable );
+
+	dmem_pmem_mux: entity WORK.mem_mux(rtl) port map(
+		pmem_addr_in => curr_pc,
+		dmem_addr_in => mem_mux_dmem_addr_in,
+		dmem_data_in => mem_mux_data_in,
+		dmem_mode_in => mem_mux_dmem_mode_in,
+		dmem_wr_en   => mem_mux_dmem_wr_en,
+		pmem_enable  => fsm_pmem_enable,
+		dmem_enable  => fsm_dmem_enable,
+		mem_addr_out => cpu_mem_addr,
+		mem_data_out => cpu_data_out,
+		mem_mode_out => cpu_mem_mode,
+		mem_w_enable => cpu_w_enable );
+		
 end rtl;
