@@ -4,9 +4,9 @@ architecture rtl of mem_cache is
 	use WORK.mem_defs_pack.all;
 
 begin
-	process(enable)
+	process(mode_in, addr_in, wr_data_in, enable)
 	begin
-		if enable = '1' and enable'event then
+		if enable = '1' then
 			mode_out <= mode_in;
 			addr_out <= addr_in;
 			wr_data_out <= wr_data_in;

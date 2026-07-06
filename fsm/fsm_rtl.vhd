@@ -36,7 +36,8 @@ begin
 		tmp_en   <= '0';
 		dmem_en  <= '0';
 		rf_wr_en <= '0';
-		pc_ctrl  <= "00";
+--		pc_ctrl  <= "00";
+		pc_ctrl  <= '0';
 
 		case state is
 			when IF_STATE =>
@@ -46,9 +47,11 @@ begin
 				tmp_en <= '1';
 				if mem_read = '0' and mem_write = '0' and reg_write = '0' then
 					if branch = '1' and alu_cond = '1' then
-						pc_ctrl <= "10";
+--						pc_ctrl <= "10";
+						pc_ctrl <= '1';
 					else
-						pc_ctrl <= "01";
+--						pc_ctrl <= "01";
+						pc_ctrl <= '1';
 					end if;
 				end if;
 
@@ -57,15 +60,18 @@ begin
 				if mem_read = '1' then
 					tmp_en <= '1';
 				else
-					pc_ctrl <= "01";
+--					pc_ctrl <= "01";
+					pc_ctrl <= '1';
 				end if;
 
 			when RD_STATE =>
 				rf_wr_en <= '1';
 				if jump = '1' then
-					pc_ctrl <= "10";
+--					pc_ctrl <= "10";
+					pc_ctrl <= '1';
 				else
-					pc_ctrl <= "01";
+--					pc_ctrl <= "01";
+					pc_ctrl <= '1';
 				end if;
 		end case;
 	end process;

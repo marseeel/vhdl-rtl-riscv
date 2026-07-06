@@ -6,12 +6,12 @@ architecture rtl of mem_mux is
 begin
 	process(pmem_enable, dmem_enable)
 	begin
-		if pmem_enable = '1' then
+		if pmem_enable = '1' and pmem_enable'event then
 			mem_addr_out <= pmem_addr_in;
 			mem_data_out <= Null32BitVector;
 			mem_mode_out <= ReadW;
 			mem_w_enable <= '0';
-		elsif dmem_enable = '1' then
+		elsif dmem_enable = '1' and dmem_enable'event then
 			mem_addr_out <= dmem_addr_in;
 			mem_data_out <= dmem_data_in;
 			mem_mode_out <= dmem_mode_in;

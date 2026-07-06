@@ -14,6 +14,6 @@ entity fsm is
 		tmp_en    : out bit;
 		dmem_en   : out bit;
 		rf_wr_en  : out bit;
-		pc_ctrl   : out bit_vector(1 downto 0)
+		pc_ctrl   : out bit -- bit_vector(1 downto 0)
 	);
 end entity fsm;

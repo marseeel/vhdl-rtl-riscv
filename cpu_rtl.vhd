@@ -60,7 +60,7 @@ architecture rtl of cpu is
 	signal fsm_tmp_enable  						 : bit;
 	signal fsm_dmem_enable					   : bit;
 	signal fsm_register_file_wr_enable : bit;
-	signal fsm_pc_ctrl					       : bit_vector(1 downto 0);
+	signal fsm_pc_ctrl					       : bit; --bit_vector(1 downto 0);
 
 -- mem addr pmem/dmem mux signals
 	signal mem_mux_dmem_addr_in : BusDataType;
@@ -91,15 +91,15 @@ begin
 		wr       => fsm_register_file_wr_enable,
 		wr_data  => wr_mux_out,
 		wr_addr  => reg_wr_a,
-		rd2_data => reg_rd2_d,
+ 		rd2_data => reg_rd2_d,
 		rd2_addr => reg_rd2_a,
 		clk      => cpu_main_clock,
 		reset    => cpu_reset );
 
 	pc_control: entity WORK.pcctrl(rtl) port map(
 		clk							=> cpu_main_clock,
-		write_pc				=> store_pc,
-		write_branch		=> store_alu_branch,
+		write_pc				=> fsm_pc_ctrl,--store_pc,
+		write_branch		=> store_alu_branch, -- literally doesnt do anything at all
 		sel_pc_alu      => dec_sel_pc_alu,
 		alu_branch_cond	=> alu_branch,
 		alu_result			=> alu_out,
@@ -162,7 +162,7 @@ begin
 	memory_cache: entity WORK.mem_cache(rtl) port map(
 			mode_in		  => dec_mem_mode,
 			addr_in		  => alu_out,
-			wr_data_in  => ctrl_mem_store,
+			wr_data_in  => reg_rd2_d,
 			mode_out    => mem_mux_dmem_mode_in,
 			addr_out	  => mem_mux_dmem_addr_in,
 			wr_data_out => mem_mux_dmem_data_in,
@@ -173,7 +173,7 @@ begin
 		dmem_addr_in => mem_mux_dmem_addr_in,
 		dmem_data_in => mem_mux_dmem_data_in,
 		dmem_mode_in => mem_mux_dmem_mode_in,
-		dmem_wr_en   => mem_mux_dmem_wr_en,
+		dmem_wr_en   => dec_mem_write,
 		pmem_enable  => fsm_pmem_enable,
 		dmem_enable  => fsm_dmem_enable,
 		mem_addr_out => cpu_mem_addr,
