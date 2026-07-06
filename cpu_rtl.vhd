@@ -100,7 +100,6 @@ begin
 		clk							=> cpu_main_clock,
 		write_pc				=> store_pc,
 		write_branch		=> store_alu_branch,
-		jump            => dec_jump,
 		sel_pc_alu      => dec_sel_pc_alu,
 		alu_branch_cond	=> alu_branch,
 		alu_result			=> alu_out,

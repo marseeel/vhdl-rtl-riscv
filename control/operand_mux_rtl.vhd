@@ -27,13 +27,5 @@ begin
 			when others =>
 				alu_b <= Null32BitVector;
 		end case;
-
-		-- Memory Store Data Selection
-		case sel_mem is
-			when '0' =>
-				mem_store <= reg_data2;
-			when others =>
-				mem_store <= immediate;
-		end case;
 	end process;
 end rtl;
