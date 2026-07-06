@@ -73,7 +73,7 @@ begin
 		pc_in		    	=> curr_pc,
 		mem_in		  	=> cpu_data_in,
 		alu_in		  	=> alu_out,
-		enable		  	=> fsm_register_file_wr_enale,
+		enable		  	=> fsm_register_file_wr_enable,
 		wr_out		  	=> wr_mux_out );
 
 	register_file: entity WORK.reg_file(rtl) port map(

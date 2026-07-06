@@ -24,7 +24,7 @@ begin
 		mem_read		 <= '0';
 		mem_write    <= '0';
 		mem_mode		 <= Invalid;
-		mem_unsigned <= '0';
+--		mem_unsigned <= '0';
 		branch       <= '0';
 		jump         <= '0';
 		alu_src_imm  <= '0';

@@ -8,5 +8,5 @@ begin
 
 		wait until is_halted = '1';
 		wait;
-	emd process;
+	end process;
 end tb;

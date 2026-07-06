@@ -17,11 +17,9 @@ architecture func of mem is
 
 		if is_halted = '1' and is_halted'event then
 			dump_memory(mem_matrix, MemDumpFilename);
-			wait;
 		end if;
 
 		addr_int    := to_integer(UNSIGNED(addr));
---    data_in_int := to_integer(UNSIGNED(data_in));
 
 		case mode is
 			when ReadW   => 

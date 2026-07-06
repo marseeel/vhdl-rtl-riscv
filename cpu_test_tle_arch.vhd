@@ -1,4 +1,4 @@
-architecture tle of cpu_test_tle
+architecture tle of cpu_test_tle is
 
 	use WORK.cpu_defs_pack.all;
 	use WORK.mem_defs_pack.all;
@@ -23,7 +23,7 @@ begin
 		addr		  => from_cpu_mem_addr,
 		data_in   => from_cpu_data_out,
 		data_out  => to_cpu_data_in,
-		halt      => from_cpu_is_halted );
+		is_halted => from_cpu_is_halted );
 
 	riscv_core: entity WORK.cpu(rtl) port map(
 		cpu_data_in    => to_cpu_data_in,

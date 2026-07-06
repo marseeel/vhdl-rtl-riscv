@@ -1,5 +1,7 @@
 package decoder_defs_pack is
 
+	use WORK.cpu_defs_pack.all;
+
 	constant OP_LUI    : OpCodeType := "0110111";
 	constant OP_AUIPC  : OpCodeType := "0010111";
 	constant OP_JAL    : OpCodeType := "1101111";

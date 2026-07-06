@@ -15,7 +15,7 @@ begin
 	process(clk, reset)
 	begin
 
-		if reset = '1' and then
+		if reset = '1' then
 			rd1_data <= Null32BitVector;
 			rd2_data <= Null32BitVector;
 		elsif clk = '1' and clk'event then
