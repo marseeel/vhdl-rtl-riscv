@@ -3,6 +3,7 @@ architecture rtl of instr_decoder is
 	use WORK.cpu_defs_pack.all;
 	use WORK.alu_defs_pack.all;
 	use WORK.reg_defs_pack.all;
+	use WORK.ctrl_defs_pack.all;
 	use WORK.decoder_defs_pack.all;
 
 begin
@@ -27,8 +28,11 @@ begin
 		mem_unsigned <= '0';
 		branch       <= '0';
 		jump         <= '0';
-		alu_src_imm  <= '0';
-		alu_a_sel    <= "00";
+		sel_pc_alu   <= '0';
+		
+		operand_ALU_a <= AluASelReg1;
+		operand_ALU_b <= AluBSelReg2;
+		
 		wr_sel       <= NoOutput;
 		alu_func     <= FuncAdd;
 		imm          <= (others => '0');
@@ -39,6 +43,8 @@ begin
 			when OP_REG =>
 				reg_write <= '1';
 				wr_sel    <= AluOutput;
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelReg2;
 				case f3 is
 					when F3_ADD_SUB => if f7b5 = '1' then alu_func <= FuncSub; else alu_func <= FuncAdd; end if;
 --					when F3_SLL     => alu_func <= FuncSll;
@@ -54,7 +60,8 @@ begin
 			when OP_IMM =>
 				reg_write   <= '1';
 				wr_sel      <= AluOutput;
-				alu_src_imm <= '1';
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelImm;
 				imm <= (31 downto 12 => instr(31)) & instr(31 downto 20);
 				case f3 is
 					when F3_ADD_SUB => alu_func <= FuncAdd;
@@ -76,7 +83,8 @@ begin
 				reg_write   <= '1';
 				mem_read    <= '1';
 				wr_sel      <= MemOutput;
-				alu_src_imm <= '1';
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelImm;
 				alu_func    <= FuncAdd;
 				imm <= (31 downto 12 => instr(31)) & instr(31 downto 20);
 				case f3 is
@@ -90,7 +98,8 @@ begin
 
 			when OP_STORE =>
 				mem_write   <= '1';
-				alu_src_imm <= '1';
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelImm;
 				alu_func    <= FuncAdd;
 				imm <= (31 downto 12 => instr(31)) & instr(31 downto 25) & instr(11 downto 7);
 				case f3 is
@@ -103,6 +112,8 @@ begin
 			when OP_BRANCH =>
 				branch <= '1';
 				imm <= (31 downto 12 => instr(31)) & instr(7) & instr(30 downto 25) & instr(11 downto 8) & '0';
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelReg2;
 				case f3 is
 					when F3_BEQ  => alu_func <= FuncCmpEq;
 					when F3_BNE  => alu_func <= FuncCmpNeq;
@@ -116,30 +127,34 @@ begin
 			when OP_JAL =>
 				reg_write <= '1';
 				jump      <= '1';
+				operand_ALU_a <= AluASelPC;
+				operand_ALU_b <= AluBSelImm;
 				wr_sel    <= PcOutput;
 				imm <= (31 downto 20 => instr(31)) & instr(19 downto 12) & instr(20) & instr(30 downto 21) & '0';
 
 			when OP_JALR =>
 				reg_write   <= '1';
 				jump        <= '1';
+				sel_pc_alu  <= '1';
+				operand_ALU_a <= AluASelReg1;
+				operand_ALU_b <= AluBSelImm;
 				wr_sel      <= PcOutput;
-				alu_src_imm <= '1';
 				alu_func    <= FuncAdd;
 				imm <= (31 downto 12 => instr(31)) & instr(31 downto 20);
 
 			when OP_LUI =>
 				reg_write   <= '1';
 				wr_sel      <= AluOutput;
-				alu_a_sel   <= "01";
-				alu_src_imm <= '1';
+				operand_ALU_a <= AluASelZero;
+				operand_ALU_b <= AluBSelImm;
 				alu_func    <= FuncAdd;
 				imm <= instr(31 downto 12) & "000000000000";
 
 			when OP_AUIPC =>
 				reg_write   <= '1';
 				wr_sel      <= AluOutput;
-				alu_a_sel   <= "10";
-				alu_src_imm <= '1';
+				operand_ALU_a <= AluASelPC;
+				operand_ALU_b <= AluBSelImm;
 				alu_func    <= FuncAdd;
 				imm <= instr(31 downto 12) & "000000000000";
 
