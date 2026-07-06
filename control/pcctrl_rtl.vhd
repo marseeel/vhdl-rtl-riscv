@@ -1,42 +1,50 @@
 architecture rtl of pcctrl is
 	use WORK.cpu_defs_pack.all;
 
-	signal pc_reg         : RegDataType;
-	signal branch_bit_reg : bit;
+	signal pc_reg             : RegDataType;
+	signal pc_reg_in          : RegDataType;
+	
+	signal pc_add_b           : bit_vector(15 downto 0);
+	signal pc_internal_add_16 : bit_vector(15 downto 0);
+	signal pc_internal_add    : RegDataType;
 
 begin
 
-	-- PC Register using the 32 bit register component
+	pc_add_b <= immediate(15 downto 0) when alu_branch_cond = '1' else "0000000000000100";
+
+	pc_adder_inst: entity WORK.alu_adder(rtl)
+		generic map (
+			width => 16
+		)
+		port map (
+			a      => pc_reg(15 downto 0),
+			b      => pc_add_b,
+			c_in   => '0',
+			d_out  => pc_internal_add_16,
+			c_out  => open,
+			n_out  => open,
+			o_out  => open,
+			z_out  => open
+		);
+
+	pc_internal_add <= (31 downto 16 => '0') & pc_internal_add_16;
+
+	-- select next PC source:
+	-- 1-> ALU output (for rs1 + Imm in JALR)
+	-- 0 -> Internal adder output (PC + 4 or PC + Imm)
+	pc_reg_in <= alu_result when sel_pc_alu = '1' else pc_internal_add;
+
+	-- PC Register using the global 32-bit register component
 	pc_register_inst: entity WORK.reg(rtl) port map(
-		d_in   => alu_result,
+		d_in   => pc_reg_in,
 		clk    => clk,
 		rst    => reset,
 		enable => write_pc,
 		q_out  => pc_reg
 	);
 
-	-- Branch Condition Register using the 1 bit register component
-	branch_register_inst: entity WORK.reg_1bit(rtl) port map(
-		d_in   => alu_branch_cond,
-		clk    => clk,
-		rst    => '0',
-		enable => write_branch,
-		q_out  => branch_bit_reg
-	);
-
-	pc_out <= pc_reg;
-
-	-- Choose between PC+4 and branch offset based on the stored branch bit
-	process(branch_bit_reg, immediate)
-	begin
-		if branch_bit_reg = '1' then
-			pc_imm <= immediate;
-		else
-			pc_imm <= "00000000000000000000000000000100";
-		end if;
-	end process;
-
-	-- Maps the lower 16 bits of the PC register to the 16-bit memory address
+	pc_out    <= pc_reg;
+	pc_imm    <= pc_internal_add;
 	pmem_addr <= pc_reg(AddrSize-1 downto 0);
 
 end rtl;
