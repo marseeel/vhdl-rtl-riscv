@@ -13,7 +13,6 @@ architecture rtl of cpu is
 	signal alu_out			: RegDataType;
 	signal alu_a_in			: RegDataType;
 	signal alu_b_in			: RegDataType;
-	signal alu_func			: AluFuncType;
 	signal alu_branch		: bit;
 
 --  register file signals
@@ -114,7 +113,7 @@ begin
 	main_alu: entity WORK.alu(rtl) port map(
 		a						=> alu_a_in,
 		b     			=> alu_b_in,
-		func  			=> alu_func,
+		func  			=> dec_alu_func,
 		result 			=> alu_out,
 		branch_cond => alu_branch );
 

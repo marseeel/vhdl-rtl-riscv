@@ -46,11 +46,11 @@ clean:
 	rm -f netlist.json netlist.svg
 
 cpu: $(SOURCES) $(VHDL_FILES) $(WORK_DIR) $(OUTPUT_DIR)
-	$(VHDLC) -i --workdir=$(WORK_DIR) $(VHDL_FILES)
-	$(VHDLC) -m --workdir=$(WORK_DIR) $(EUT)
+	@$(VHDLC) -i --workdir=$(WORK_DIR) $(VHDL_FILES)
+	@$(VHDLC) -m --workdir=$(WORK_DIR) $(EUT)
 
 run: cpu
-	$(VHDLC) -r --workdir=$(WORK_DIR) $(EUT) --vcd=$(WAVEFORM)
+	@$(VHDLC) -r --workdir=$(WORK_DIR) $(EUT) --vcd=$(WAVEFORM)
 
 vcd: run
 	$(GTKWAVE) $(WAVEFORM)
@@ -66,10 +66,11 @@ yosys: $(VHDL_FILES) $(WORK_DIR)
 %.asm: FORCE $(PYTHON) $(ASSEMBLER)
 	$(PYTHON) $(ASSEMBLER) $@ -o $(MEM_FILE)
 
-%.memdump: FORCE $(CPU) $($@:.memdump=.asm) run
-	cmp -b $@ $(MEM_DUMP)
-	@echo "Test $@ passed"
-
 test: $(TEST_MEMDUMPS)
+
+.SECONDEXPANSION:
+%.memdump: FORCE $$(subst memdump,asm,$$@) run
+	@cmp -b $@ $(MEM_DUMP)
+	@echo "Test $@ passed"
 
 FORCE: ;
