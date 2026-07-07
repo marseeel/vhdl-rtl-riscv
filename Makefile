@@ -18,6 +18,11 @@ ROOT_DIR     = ./
 ROOT        := $(wildcard $(ROOT_DIR)/*.vhd)
 SOURCES     := $(wildcard $(ROOT_DIR)/*/*.vhd)
 
+TEST_DIR  		 := tests/instructions
+TEST_SUB			 := $(wildcard $(TEST_DIR)/*)
+TEST_INSTR_DIR := $(wildcard $(TEST_SUB)/*)
+TEST_MEMDUMPS  := $(shell find $(TEST_INSTR_DIR) -name '*.asm')
+
 VHDL_FILES  = $(ROOT) $(SOURCES)
 
 $(WORK_DIR):
@@ -67,5 +72,7 @@ yosys: $(VHDL_FILES) $(WORK_DIR)
 %.memdump: FORCE $(PYTHON) $(CPU) $($@:.memdump=.asm) run
 	cmp -b $@ $(MEM_DUMP)
 	echo "Test $@ passed"
+
+test: $(TEST_MEMDUMPS)
 
 FORCE: ;

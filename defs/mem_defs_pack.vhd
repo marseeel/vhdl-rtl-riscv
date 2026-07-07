@@ -3,9 +3,9 @@ package mem_defs_pack is
 	use WORK.cpu_defs_pack.all;
 
 	subtype MemModeType     is bit_vector (3 downto 0);
-	constant MemoryAddrSize :  integer := AddrSize - ByteAddrSize;
+	constant MemoryAddrSize :  integer := AddrSize;
 	subtype MemDataType     is integer;
-	constant MemDataSize    : integer := 8;
+	constant MemDataSize    :  integer := 8;
 	type MemType            is array (integer range 0 to 2**MemoryAddrSize-1) of MemDataType;
 	
 	
