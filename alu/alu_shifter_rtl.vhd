@@ -78,9 +78,9 @@ architecture rtl of alu_shifter is
     signal right_logical_buffer_mux    : buffer_array_mux;
     signal right_arithmetic_buffer_mux : buffer_array_mux;
 begin
-    left_buffer(0) <= input;
-    right_logical_buffer(0) <= input;
-    right_arithmetic_buffer(0) <= input;
+    left_buffer(0) <= shift_in;
+    right_logical_buffer(0) <= shift_in;
+    right_arithmetic_buffer(0) <= shift_in;
 
     left_shift_gen : for i in 0 to 4 generate
     begin
@@ -109,7 +109,7 @@ begin
         right_arithmetic_buffer_mux(i) <= shift_right_arithmetic(
             right_arithmetic_buffer(i),
             i,
-            input(RegDataSize - 1)
+            shift_in(RegDataSize - 1)
         );
         m3 : mux2 port map(
             a   => right_arithmetic_buffer(i),

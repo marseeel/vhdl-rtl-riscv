@@ -73,7 +73,7 @@ begin
 
     shifter_inst: entity WORK.alu_shifter(rtl)
         port map (
-          input                  => a,
+          shift_in               => a,
           shamt                  => b(4 downto 0),
           logical_left_shift     => sll_out,
           logical_right_shift    => srl_out,
