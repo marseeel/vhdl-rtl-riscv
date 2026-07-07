@@ -47,11 +47,11 @@ begin
 				operand_ALU_b <= AluBSelReg2;
 				case f3 is
 					when F3_ADD_SUB => if f7b5 = '1' then alu_func <= FuncSub; else alu_func <= FuncAdd; end if;
---					when F3_SLL     => alu_func <= FuncSll;
+					when F3_SLL     => alu_func <= FuncSll;
 					when F3_SLT     => alu_func <= FuncCmpLt;
 					when F3_SLTU    => alu_func <= FuncCmpLtu;
 					when F3_XOR     => alu_func <= FuncXor;
---					when F3_SRL_SRA => if f7b5 = '1' then alu_func <= FuncSra; else alu_func <= FuncSrl; end if;
+					when F3_SRL_SRA => if f7b5 = '1' then alu_func <= FuncSra; else alu_func <= FuncSrl; end if;
 					when F3_OR      => alu_func <= FuncOr;
 					when F3_AND     => alu_func <= FuncAnd;
 					when others     => should_halt <= '1';
@@ -70,12 +70,12 @@ begin
 					when F3_XOR     => alu_func <= FuncXor;
 					when F3_OR      => alu_func <= FuncOr;
 					when F3_AND     => alu_func <= FuncAnd;
---					when F3_SLL     =>
---						alu_func <= FuncSll;
---						imm <= (31 downto 5 => '0') & instr(24 downto 20);
---					when F3_SRL_SRA =>
---						if f7b5 = '1' then alu_func <= FuncSra; else alu_func <= FuncSrl; end if;
---						imm <= (31 downto 5 => '0') & instr(24 downto 20);
+					when F3_SLL     =>
+						alu_func <= FuncSll;
+						imm <= (31 downto 5 => '0') & instr(24 downto 20);
+					when F3_SRL_SRA =>
+						if f7b5 = '1' then alu_func <= FuncSra; else alu_func <= FuncSrl; end if;
+						imm <= (31 downto 5 => '0') & instr(24 downto 20);
 					when others => should_halt <= '1';
 				end case;
 

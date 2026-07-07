@@ -7,6 +7,9 @@ package alu_defs_pack is
 	constant FuncAnd 		: AluFuncType := "0010";
 	constant FuncOr 		: AluFuncType := "0011";
 	constant FuncXor		: AluFuncType := "0100";
+	constant FuncSll		: AluFuncType := "0101";
+	constant FuncSrl		: AluFuncType := "0110";
+	constant FuncSra		: AluFuncType := "0111";
 	constant FuncCmpEq		: AluFuncType := "1000";
 	constant FuncCmpNeq		: AluFuncType := "1001";
 	constant FuncCmpLt		: AluFuncType := "1010";

@@ -11,6 +11,9 @@ architecture rtl of alu is
     signal and_out    : RegDataType;
     signal xor_out    : RegDataType;
     signal or_out     : RegDataType;
+    signal sll_out    : RegDataType;
+    signal srl_out    : RegDataType;
+    signal sra_out    : RegDataType;
     
     signal cmp_eq_out  : RegDataType;
     signal cmp_neq_out : RegDataType;
@@ -68,7 +71,16 @@ begin
           cmp_geu => cmp_geu_out
         );
 
-    process(func, adder_out, and_out, or_out, xor_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, cmp_ge_out, cmp_geu_out, a)
+    shifter_inst: entity WORK.alu_shifter(rtl)
+        port map (
+          input                  => a,
+          shamt                  => b(4 downto 0),
+          logical_left_shift     => sll_out,
+          logical_right_shift    => srl_out,
+          arithmetic_right_shift => sra_out
+        );
+
+    process(func, adder_out, and_out, or_out, xor_out, sll_out, srl_out, sra_out, cmp_eq_out, cmp_neq_out, cmp_lt_out, cmp_ltu_out, cmp_ge_out, cmp_geu_out, a)
         begin
             branch_cond <= '0';
             case func is
@@ -77,6 +89,9 @@ begin
                 when FuncAnd	 	=> result <= and_out;       -- AND
                 when FuncOr 	 	=> result <= or_out;        -- OR
                 when FuncXor	 	=> result <= xor_out;       -- XOR
+                when FuncSll    => result <= sll_out;
+                when FuncSrl    => result <= srl_out;
+                when FuncSra    => result <= sra_out;
                 when FuncCmpEq  => result <= cmp_eq_out;    -- EQ
                                    branch_cond <= cmp_eq_out(0);
                 when FuncCmpNeq => result <= cmp_neq_out;   -- NEQ
