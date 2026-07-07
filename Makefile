@@ -68,7 +68,7 @@ yosys: $(VHDL_FILES) $(WORK_DIR)
 
 %.memdump: FORCE $(CPU) $($@:.memdump=.asm) run
 	cmp -b $@ $(MEM_DUMP)
-	echo "Test $@ passed"
+	@echo "Test $@ passed"
 
 test: $(TEST_MEMDUMPS)
 
