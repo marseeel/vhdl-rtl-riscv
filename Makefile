@@ -31,21 +31,18 @@ $(WORK_DIR):
 $(OUTPUT_DIR):
 	mkdir -p $(OUTPUT_DIR)
 
-$(ASSEMBLER_DIR):
-	git submodule init
-	git submodule update
+$(ASSEMBLER):
+	git submodule update --init --recursive
 
-$(PYTHON): $(ASSEMBLER_DIR)
+$(PYTHON):
 	mkdir -p $(VENV_DIR)
 	python3 -m venv $(VENV_DIR)
 	$(PIP) install ply
 
-clean-venv:
-	rm -rf $(VENV_DIR)
-
 clean:
 	rm -rf $(WORK_DIR)
 	rm -rf $(OUTPUT_DIR)
+	rm -rf $(ASSEMBLER_DIR)
 	rm -f netlist.json netlist.svg
 
 cpu: $(SOURCES) $(VHDL_FILES) $(WORK_DIR) $(OUTPUT_DIR)
@@ -66,10 +63,10 @@ yosys: $(VHDL_FILES) $(WORK_DIR)
 	yosys -m ghdl -p 'ghdl --latches --workdir=$(WORK_DIR) $(SYNTH_TOP); prep -top $(SYNTH_TOP); write_json netlist.json'
 	netlistsvg netlist.json -o netlist.svg
 
-%.asm: FORCE $(PYTHON)
-	$(PYTHON) $(ASSEMBLER_DIR)/src/rvi.py $@ -o $(MEM_FILE)
+%.asm: FORCE $(PYTHON) $(ASSEMBLER)
+	$(PYTHON) $(ASSEMBLER) $@ -o $(MEM_FILE)
 
-%.memdump: FORCE $(PYTHON) $(CPU) $($@:.memdump=.asm) run
+%.memdump: FORCE $(CPU) $($@:.memdump=.asm) run
 	cmp -b $@ $(MEM_DUMP)
 	echo "Test $@ passed"
 
