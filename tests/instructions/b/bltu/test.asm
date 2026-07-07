@@ -15,7 +15,7 @@ addi $4, $0, 255
 bltu $1, $2, A
 
 # not executed
-addi $6, 0, 255
+addi $6, $0, 255
 
 A:
   bltu $1, $20, END

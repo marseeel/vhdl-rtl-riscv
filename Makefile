@@ -21,7 +21,7 @@ SOURCES     := $(wildcard $(ROOT_DIR)/*/*.vhd)
 TEST_DIR  		 := tests/instructions
 TEST_SUB			 := $(wildcard $(TEST_DIR)/*)
 TEST_INSTR_DIR := $(wildcard $(TEST_SUB)/*)
-TEST_MEMDUMPS  := $(shell find $(TEST_INSTR_DIR) -name '*.asm')
+TEST_MEMDUMPS  := $(shell find $(TEST_INSTR_DIR) -name '*.memdump')
 
 VHDL_FILES  = $(ROOT) $(SOURCES)
 
