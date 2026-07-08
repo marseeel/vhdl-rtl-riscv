@@ -1,5 +1,7 @@
 # AUIPC test
 
+addi $0, $0, 0
+
 auipc $1, 0
 # r1 = 4
 

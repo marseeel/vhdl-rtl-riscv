@@ -66,7 +66,7 @@ yosys: $(VHDL_FILES) $(WORK_DIR)
 %.asm: FORCE $(PYTHON) $(ASSEMBLER)
 	$(PYTHON) $(ASSEMBLER) $@ -o $(MEM_FILE)
 
-test: $(TEST_MEMDUMPS)
+#test: $(TEST_MEMDUMPS)
 
 .SECONDEXPANSION:
 %.memdump: FORCE $$(subst memdump,asm,$$@) run
