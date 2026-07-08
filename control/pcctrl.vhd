@@ -3,9 +3,8 @@ use WORK.cpu_defs_pack.all;
 entity pcctrl is
 	port (
 		clk             : in  bit;
-		write_pc        : in  bit;
-		write_branch    : in  bit;
-		jump 			: in  bit;
+		write_enable    : in  bit;
+		branch 			: in  bit;
 		
 		sel_pc_alu		: in bit;
 		

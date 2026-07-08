@@ -13,9 +13,9 @@ architecture rtl of pcctrl is
 
 begin
 
-	pc_write_enable <= write_pc or write_branch;
+	pc_write_enable <= write_enable;
 
-	pc_add_b <= immediate(15 downto 0) when (write_branch = '1' and sel_pc_alu = '0' and alu_branch_cond = '1') else "0000000000000100";
+	pc_add_b <= immediate(15 downto 0) when (branch = '1' and alu_branch_cond = '1') else "0000000000000100";
 
 	pc_adder_inst: entity WORK.alu_adder(rtl)
 		generic map (

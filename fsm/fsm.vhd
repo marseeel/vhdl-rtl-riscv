@@ -7,12 +7,10 @@ entity fsm is
 		mem_read  : in  bit;
 		mem_write : in  bit;
 		reg_write : in  bit;
-		branch    : in  bit;
-		jump      : in  bit;
 		pmem_en   : out bit;
 		tmp_en    : out bit;
 		dmem_en   : out bit;
 		rf_wr_en  : out bit;
-		pc_ctrl   : out bit_vector(1 downto 0)
+		pc_write_en : out bit
 	);
 end entity fsm;

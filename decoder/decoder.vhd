@@ -25,7 +25,6 @@ entity instr_decoder is
 		mem_write    : out bit;
 		mem_mode		 : out MemModeType;
 		branch       : out bit;                    
-		jump         : out bit;                    
 		wr_sel       : out WrMuxSelectorType;
 		sel_pc_alu   : out bit;
 		should_halt  : out bit
