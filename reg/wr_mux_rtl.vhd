@@ -4,7 +4,7 @@ architecture rtl of wr_mux is
 	use WORK.reg_defs_pack.all;
 
 begin
-	process(select_output, enable)
+	process(select_output, enable, pc_in, mem_in, alu_in)
 	begin
 		if enable = '0' then
 			wr_out <= Null32BitVector;
