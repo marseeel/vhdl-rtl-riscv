@@ -34,3 +34,6 @@ RET:
     addi $0, $0, 0
 
 # r5 = 0x19a6
+# Memory observable outputs at 0x0600
+addi $31, $0, 1546
+sw $31, $5, 0

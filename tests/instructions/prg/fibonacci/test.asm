@@ -23,3 +23,7 @@ FOR:
     blt $4, $5, FOR
 HALT:
     addi $0, $0, 0
+
+# Memory-observable outputs at 0x0600
+addi $31, $0, 1536
+sw $31,$3, 0
