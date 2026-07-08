@@ -119,7 +119,7 @@ begin
 
 	wr_multiplexer: entity WORK.wr_mux(rtl) port map(
 		select_output	=> dec_wr_sel,
-		pc_in		    	=> curr_pc,
+		pc_in		    	=> branch_imm,
 		mem_in		  	=> cpu_data_in,
 		alu_in		  	=> alu_out,
 		enable		  	=> fsm_register_file_wr_enable,
