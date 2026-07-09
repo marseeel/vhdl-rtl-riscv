@@ -28,8 +28,7 @@ architecture rtl of cpu is
 	
 
 -- pc Control signals
-	signal store_pc					: bit;
-	signal store_alu_branch	: bit;
+
 	signal curr_pc					: RegDataType;
 	signal branch_imm				: RegDataType;
 	signal prog_mem_addr		: AddrType;
@@ -50,7 +49,7 @@ architecture rtl of cpu is
 	signal dec_mem_write		: bit;
 	signal dec_mem_mode			: MemModeType;
 	signal dec_branch       : bit;
-	signal dec_jump         : bit;
+
 	signal dec_sel_pc_alu   : bit;
 	signal dec_wr_sel       : WrMuxSelectorType;
 
@@ -59,7 +58,7 @@ architecture rtl of cpu is
 	signal fsm_tmp_enable								: bit;
 	signal fsm_dmem_enable							: bit;
 	signal fsm_register_file_wr_enable	: bit;
-	signal fsm_pc_ctrl									: bit_vector(1 downto 0);
+	signal fsm_pc_write_en								: bit;
 
 -- mem addr pmem/dmem mux signals
 	signal mem_mux_dmem_addr_in : BusDataType;
@@ -69,8 +68,7 @@ architecture rtl of cpu is
 	
 begin 
 
-	store_pc         <= fsm_pc_ctrl(0);
-	store_alu_branch <= fsm_pc_ctrl(1);
+
 
 	fsm_control: entity WORK.fsm(rtl) port map(
 		clk				=> cpu_main_clock,
@@ -78,13 +76,11 @@ begin
 		mem_read		=> dec_mem_read,
 		mem_write		=> dec_mem_write,
 		reg_write		=> dec_reg_write,
-		branch			=> dec_branch,
-		jump			=> dec_jump,
 		pmem_en			=> fsm_pmem_enable,
 		tmp_en			=> fsm_tmp_enable,
 		dmem_en			=> fsm_dmem_enable,
 		rf_wr_en		=> fsm_register_file_wr_enable,
-		pc_ctrl			=> fsm_pc_ctrl );
+		pc_write_en		=> fsm_pc_write_en );
 
 	instruction_cache: entity WORK.instr_cache(rtl) port map(
 		instr_in		=> cpu_data_in,
@@ -105,7 +101,6 @@ begin
 		mem_write		=> dec_mem_write,
 		mem_mode		=> dec_mem_mode,
 		branch			=> dec_branch,
-		jump			=> dec_jump,
 		wr_sel			=> dec_wr_sel,
 		sel_pc_alu		=> dec_sel_pc_alu,
 		should_halt		=> cpu_is_halted );
@@ -138,9 +133,8 @@ begin
 
 	pc_control: entity WORK.pcctrl(rtl) port map(
 		clk				=> cpu_main_clock,
-		write_pc		=> store_pc,
-		write_branch	=> store_alu_branch,
-		jump			=> dec_jump,
+		write_enable	=> fsm_pc_write_en,
+		branch			=> dec_branch,
 		sel_pc_alu		=> dec_sel_pc_alu,
 		alu_branch_cond	=> alu_branch,
 		alu_result		=> alu_out,
