@@ -49,32 +49,27 @@ Below is the synthesized RTL netlist schematic of the CPU, showing the interconn
 ### Prerequisites
 - **GHDL**: Open-source VHDL simulator.
 - **Python 3**: For compiling assembly source files.
-- **Graphviz & NetlistSVG** (Optional): For generating/viewing the schematics.
+- **yosys, ghdl-yosys-plugin, Graphviz & NetlistSVG** (Optional): For generating/viewing the schematics.
 
-### Build and Run
-To compile the VHDL model and simulate the default program:
+### Build and Run Custom Assembly
+To run a custom assembly file in the simulator:
 ```bash
-make cpu
+make path/to/your_program.asm
+make run ⁠
 ```
-This target:
+This:
 1. Creates a local Python virtual environment to install the assembler.
 2. Compiles `program.asm` into the machine code file `program_memory.b`.
 3. Analyzes and compiles all RTL VHDL modules into the `work` library.
 4. Elaborates and runs the simulation.
 
-### Simulating Custom Assembly
-To run a custom assembly file in the simulator:
-```bash
-make assemble ASM_SRC=path/to/your_program.asm
-make cpu
-```
 
 ---
 
 ## Simulation Output
 Simulation outputs are written to the `out/` directory:
 - `out/mem_dump.txt`: A formatted hexadecimal print of the final system memory contents.
-- `out/out.vcd`: Value Change Dump waveform file, which can be viewed using GTKWave.
+- `out/out.vcd`: Value Change Dump waveform file, which can be viewed using GTKWave or Surfer.
 
 ---
 
