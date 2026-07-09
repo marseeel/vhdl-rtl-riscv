@@ -1,5 +1,6 @@
 .DS_Store
 alu_tb
+cpu_test_tle
 *.o
 *.cf
 *.vcd

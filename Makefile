@@ -31,9 +31,6 @@ $(WORK_DIR):
 $(OUTPUT_DIR):
 	mkdir -p $(OUTPUT_DIR)
 
-$(ASSEMBLER):
-	git submodule update --init --recursive
-
 $(PYTHON):
 	mkdir -p $(VENV_DIR)
 	python3 -m venv $(VENV_DIR)
@@ -42,7 +39,7 @@ $(PYTHON):
 clean:
 	rm -rf $(WORK_DIR)
 	rm -rf $(OUTPUT_DIR)
-	rm -rf $(ASSEMBLER_DIR)
+	rm -rf $(VENV_DIR)
 	rm -f netlist.json netlist.svg
 
 cpu: $(SOURCES) $(VHDL_FILES) $(WORK_DIR) $(OUTPUT_DIR)
